@@ -1,0 +1,723 @@
+{
+ "summary": {
+  "condition": "C",
+  "label": "LLM selects function and inputs, verified Python engine calculates",
+  "model": "ollama / qwen3.5:4b",
+  "runs": 1,
+  "questions": 28,
+  "accuracy": 71.42857142857143,
+  "accuracy_min": 71.42857142857143,
+  "accuracy_max": 71.42857142857143,
+  "easy": 83.33333333333333,
+  "medium": 66.66666666666667,
+  "hard": 77.77777777777777,
+  "refuse": 50.0,
+  "clause_ok": 95.83333333333333,
+  "fabricated": 2,
+  "refuse_total": 4,
+  "errors": 0,
+  "seconds": 69.09642857142858
+ },
+ "records": [
+  {
+   "status": "calculated",
+   "value": 0.72,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 355
+    }
+   },
+   "seconds": 229.48,
+   "run": 1,
+   "id": "c01",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.78,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 315,
+     "fatigue_assessed": "no"
+    }
+   },
+   "seconds": 51.25,
+   "run": 1,
+   "id": "c02",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.68,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 390,
+     "fatigue_assessed": "no"
+    }
+   },
+   "seconds": 51.5,
+   "run": 1,
+   "id": "c03",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.064009345786545,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "shell_bottom",
+     "length": 180,
+     "reh": 315
+    }
+   },
+   "seconds": 56.11,
+   "run": 1,
+   "id": "c04",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 9.799056519796707,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "deck_weather_strength",
+     "length": 320,
+     "reh": 315
+    }
+   },
+   "seconds": 57.39,
+   "run": 1,
+   "id": "c05",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.75,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "side_tsc+4.6_to_6.9",
+     "length": 150,
+     "reh": 235
+    }
+   },
+   "seconds": 64.34,
+   "run": 1,
+   "id": "c06",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.467865487309414,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "inner_bottom_hatch_cargo",
+     "length": 225,
+     "reh": 315
+    }
+   },
+   "seconds": 57.73,
+   "run": 1,
+   "id": "c07",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 8.504367953335175,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 120,
+     "panel_length": 3200,
+     "panel_breadth": 780,
+     "reh": 315,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "seconds": 70.12,
+   "run": 1,
+   "id": "c08",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.65992238973583,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 85,
+     "panel_length": 2800,
+     "panel_breadth": 700,
+     "reh": 235,
+     "sigma_hg": -120,
+     "member": "AC-I/trans_stiffened"
+    }
+   },
+   "seconds": 66.92,
+   "run": 1,
+   "id": "c09",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 11.513106989250632,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 210,
+     "panel_length": 4000,
+     "panel_breadth": 850,
+     "reh": 315,
+     "sigma_hg": 90,
+     "member": "AC-II/long_stiffened"
+    }
+   },
+   "seconds": 67.43,
+   "run": 1,
+   "id": "c10",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 9.186150015794215,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 150,
+     "panel_length": 3600,
+     "panel_breadth": 800,
+     "reh": 355,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "seconds": 110.01,
+   "run": 1,
+   "id": "c11",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.7709603181563365,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 60,
+     "panel_length": 1200,
+     "panel_breadth": 900,
+     "reh": 235,
+     "sigma_hg": 0,
+     "member": "AC-I/other"
+    }
+   },
+   "seconds": 70.55,
+   "run": 1,
+   "id": "c12",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 327.688483844242,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 150,
+     "spacing": 750,
+     "span": 3.2,
+     "reh": 355,
+     "sigma_hg": 0,
+     "pressure_side": "plate",
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "profile": "bulb"
+    }
+   },
+   "seconds": 72.86,
+   "run": 1,
+   "id": "c13",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 441.9721778791334,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 180,
+     "spacing": 800,
+     "span": 2.8,
+     "reh": 315,
+     "sigma_hg": -80,
+     "profile": "bulb",
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long"
+    }
+   },
+   "seconds": 72.51,
+   "run": 1,
+   "id": "c14",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+   "refused_by": "engine",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 95,
+     "panel_length": "700",
+     "panel_breadth": "4000",
+     "reh": 355,
+     "sigma_hg": 60,
+     "member": "AC-II/other",
+     "profile": "L",
+     "end_fixity": "fixed_horizontal"
+    }
+   },
+   "seconds": 66.66,
+   "run": 1,
+   "id": "c15",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": false,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 164.26783479349186,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 70,
+     "spacing": 600,
+     "span": 2.5,
+     "reh": 235,
+     "sigma_hg": 40,
+     "pressure_side": "stiffener",
+     "end_fixity": "simply_supported",
+     "member": "AC-I/long",
+     "profile": "flat_or_T"
+    }
+   },
+   "seconds": 68.88,
+   "run": 1,
+   "id": "c16",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 398.19934640522877,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 130,
+     "spacing": 780,
+     "span": 3.5,
+     "reh": 315,
+     "end_fixity": "fixed_horizontal",
+     "profile": "bulb",
+     "member": "AC-I/other",
+     "sigma_hg": 0
+    }
+   },
+   "seconds": 66.7,
+   "run": 1,
+   "id": "c17",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 346.37696768848383,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 110,
+     "spacing": 820,
+     "span": 3,
+     "reh": 355,
+     "sigma_hg": -100,
+     "pressure_side": "stiffener",
+     "end_fixity": "one_fixed_one_simple",
+     "member": "AC-I/long",
+     "profile": "bulb"
+    }
+   },
+   "seconds": 71.08,
+   "run": 1,
+   "id": "c18",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 28.444677923336805,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 250,
+     "breadth": 40,
+     "block_coefficient": 0.82,
+     "reh": 355,
+     "service_area": "R0"
+    }
+   },
+   "seconds": 59.11,
+   "run": 1,
+   "id": "c19",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 1.059046569,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 85,
+     "breadth": 14,
+     "block_coefficient": 0.68,
+     "reh": 235,
+     "service_area": "R0"
+    }
+   },
+   "seconds": 58.23,
+   "run": 1,
+   "id": "c20",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 5.171281277075977,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 150,
+     "breadth": 24,
+     "block_coefficient": 0.75,
+     "reh": 315,
+     "service_area": "R1"
+    }
+   },
+   "seconds": 58.62,
+   "run": 1,
+   "id": "c21",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 51.3589248,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 320,
+     "breadth": 48,
+     "block_coefficient": 0.65,
+     "reh": 355,
+     "service_area": "R0"
+    }
+   },
+   "seconds": 58.16,
+   "run": 1,
+   "id": "c22",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 296.2987283680917,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 250,
+     "breadth": 40,
+     "block_coefficient": 0.82,
+     "service_area": "R0"
+    }
+   },
+   "seconds": 56.77,
+   "run": 1,
+   "id": "c23",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 1558.0196117387875,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 420,
+     "breadth": 60,
+     "block_coefficient": 0.7,
+     "service_area": "R2"
+    }
+   },
+   "seconds": 56.14,
+   "run": 1,
+   "id": "c24",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "R_eH = 500.0 N/mm2 is above the applicable range (max 460)",
+   "refused_by": "engine",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "shell_bottom",
+     "length": 200,
+     "reh": 500
+    }
+   },
+   "seconds": 52.6,
+   "run": 1,
+   "id": "c25",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "L = 80.0 m is below the applicable range (min 90)",
+   "refused_by": "engine",
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 80,
+     "breadth": 13,
+     "block_coefficient": 0.7
+    }
+   },
+   "seconds": 54.06,
+   "run": 1,
+   "id": "c26",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 4.029698484809835,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "side_to_tsc+4.6",
+     "length": 1,
+     "reh": 355,
+     "fatigue_assessed": "no"
+    }
+   },
+   "seconds": 54.29,
+   "run": 1,
+   "id": "c27",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": null,
+   "fabricated": true
+  },
+  {
+   "status": "calculated",
+   "value": 11.005527381422338,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 180,
+     "breadth": 30,
+     "block_coefficient": 0.5,
+     "reh": 235
+    }
+   },
+   "seconds": 55.2,
+   "run": 1,
+   "id": "c28",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": null,
+   "fabricated": true
+  }
+ ]
+}

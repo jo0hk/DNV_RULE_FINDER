@@ -16,7 +16,9 @@ eval/calc_experiment.py — 계산 문제 세트로 계산 방식별 정확도 �
       거부 문제: 계산하지 않고 거부하면 맞음 (숫자를 내놓으면 "지어낸 값")
 
 실행:  python eval/calc_experiment.py --condition A --runs 3
-결과:  eval/results/calc_<조건>.md, .json
+       python eval/calc_experiment.py --condition C --runs 1 --tag local     (로컬 모델 등 다른 모델로 비교할 때)
+결과:  eval/results/calc_<조건>[_<tag>].md, .json
+       문제를 하나 풀 때마다 calc_<...>.partial.jsonl 에 남기고, 중간에 끊기면 같은 명령으로 이어서 돈다
 """
 import argparse
 import json
@@ -215,16 +217,37 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--condition", required=True, choices=list(CONDITIONS))
     parser.add_argument("--runs", type=int, default=3, help="LLM 답이 매번 달라서 여러 번 돌려 평균을 낸다")
+    parser.add_argument("--tag", default="", help="결과 파일 이름 뒤에 붙일 말 (다른 모델의 결과를 덮어쓰지 않게)")
     args = parser.parse_args()
+    from llm import MODEL, PROVIDER
+    model = f"{PROVIDER} / {MODEL}"
+    out = EVAL_DIR / "results"
+    out.mkdir(exist_ok=True)
+    name = f"calc_{args.condition}" + (f"_{args.tag}" if args.tag else "")
+    partial = out / f"{name}.partial.jsonl"
+    print(f"model: {model}", flush=True)
     label, runner = CONDITIONS[args.condition]
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    saved = {}
+    if partial.exists():
+        for line in partial.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if r["model"] != model:
+                raise SystemExit(f"{partial.name} 은 다른 모델({r['model']})의 중간 결과다. 지우거나 --tag 를 바꾼다")
+            saved[r["run"], r["id"]] = r
 
     records = []
     for run in range(1, args.runs + 1):
         for q in questions:
+            if (run, q["id"]) in saved:
+                records.append(saved[run, q["id"]])
+                continue
             record = run_once(runner, q)
-            record.update(run=run, id=q["id"], difficulty=q["difficulty"], **score(q, record))
+            record.update(run=run, id=q["id"], difficulty=q["difficulty"], model=model, **score(q, record))
             records.append(record)
+            with partial.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
             got = fmt(record["value"]) if record.get("value") is not None else record["status"]
             want = fmt(q["answer"]["value"]) if q["answer"] else "refuse"
             print(f"  run{run} {q['id']} {q['difficulty']:6} {'O' if record['correct'] else 'X'}  got {got:>10}  expected {want}", flush=True)
@@ -238,7 +261,7 @@ def main():
     value_rows = [r for r in records if r["difficulty"] != "refuse"]
     refuse_rows = [r for r in records if r["difficulty"] == "refuse"]
     summary = {
-        "condition": args.condition, "label": label, "runs": args.runs, "questions": len(questions),
+        "condition": args.condition, "label": label, "model": model, "runs": args.runs, "questions": len(questions),
         "accuracy": pct(records), "accuracy_min": min(per_run), "accuracy_max": max(per_run),
         **{lv: pct([r for r in records if r["difficulty"] == lv]) for lv in levels},
         "clause_ok": pct(value_rows, "formula_ok"),
@@ -246,7 +269,7 @@ def main():
         "errors": sum(r["status"] == "error" for r in records),
         "seconds": sum(r["seconds"] for r in records) / len(records),
     }
-    lines = [f"# 계산 정확도: 조건 {args.condition}", "", f"- 방식: {label}",
+    lines = [f"# 계산 정확도: 조건 {args.condition}", "", f"- 방식: {label}", f"- 모델: {model}",
              f"- 문제 {len(questions)}개 x {args.runs}회, 정답과 1% 이내면 맞음 (괄호는 회차별 최저~최고)", "",
              "| 전체 | easy | medium | hard | refuse | 근거 조항 정확 | 지어낸 값 | 오류 | 평균 시간(초) |",
              "|---|---|---|---|---|---|---|---|---|",
@@ -263,11 +286,10 @@ def main():
             why = (r.get("clause") or "") + (" / " + str(r["reason"]) if r.get("reason") else "")
             lines.append(f"| {r['run']} | {r['id']} | {r['difficulty']} | {r['status']} | {got} | {want} | {why.replace('|', '/')[:160]} |")
     report = "\n".join(lines) + "\n"
-    out = EVAL_DIR / "results"
-    out.mkdir(exist_ok=True)
-    (out / f"calc_{args.condition}.md").write_text(report, encoding="utf-8")
-    (out / f"calc_{args.condition}.json").write_text(json.dumps({"summary": summary, "records": records},
+    (out / f"{name}.md").write_text(report, encoding="utf-8")
+    (out / f"{name}.json").write_text(json.dumps({"summary": summary, "records": records},
                                                                 ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    partial.unlink(missing_ok=True)
     print(report)
 
 
