@@ -1,0 +1,4716 @@
+{
+ "summary": {
+  "condition": "C",
+  "label": "LLM selects function and inputs, verified Python engine calculates",
+  "model": "gemini / gemini-3.5-flash-lite",
+  "question_set": "calc_heldout",
+  "runs": 3,
+  "questions": 37,
+  "accuracy": 100.0,
+  "accuracy_min": 100.0,
+  "accuracy_max": 100.0,
+  "easy": 100.0,
+  "medium": 100.0,
+  "hard": 100.0,
+  "refuse": 100.0,
+  "clause_ok": 100.0,
+  "fabricated": 0,
+  "refuse_total": 36,
+  "errors": 0,
+  "seconds": 2.713783783783784
+ },
+ "records": [
+  {
+   "status": "calculated",
+   "value": 0.89,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 275
+    }
+   },
+   "inputs": {
+    "R_eH": 275.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "k obtained by linear interpolation between the values of Table 2."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.89,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 4.09,
+   "run": 1,
+   "id": "h01",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.62,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 460
+    }
+   },
+   "inputs": {
+    "R_eH": 460.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.68 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.62,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.88,
+   "run": 1,
+   "id": "h02",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.66,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "fatigue_assessed": "yes",
+     "reh": 390
+    }
+   },
+   "inputs": {
+    "R_eH": 390.0,
+    "fatigue assessment": "yes"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.66 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.66,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.62,
+   "run": 1,
+   "id": "h03",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.6,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 140,
+     "reh": 235,
+     "location": "bhd_peak"
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: peak bulkheads",
+    "L": 140.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.6,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.54,
+   "run": 1,
+   "id": "h04",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 12.2216060505571,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 260,
+     "reh": 355,
+     "location": "shell_bottom"
+    }
+   },
+   "inputs": {
+    "location": "Shell: keel, bottom, bilge and sea chest boundaries",
+    "L": 260.0,
+    "R_eH": 355.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 12.2216060505571,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.57,
+   "run": 1,
+   "id": "h05",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 5.95,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "reh": 235,
+     "location": "bhd_nontight_in_tank",
+     "length": 190
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: non-tight bulkheads in tanks",
+    "L": 190.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 5.95,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.46,
+   "run": 1,
+   "id": "h06",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.149528259898354,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "reh": 315,
+     "location": "deck_other",
+     "length": 345
+    }
+   },
+   "inputs": {
+    "location": "Deck: other decks",
+    "L": 345.0,
+    "R_eH": 315.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.149528259898354,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.83,
+   "run": 1,
+   "id": "h07",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.597556544139126,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "reh": 390,
+     "location": "side_tsc+6.9_to_9.2",
+     "length": 210,
+     "fatigue_assessed": "no"
+    }
+   },
+   "inputs": {
+    "location": "Side shell: TSC + 6.9 m to TSC + 9.2 m",
+    "L": 210.0,
+    "R_eH": 390.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.597556544139126,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 3.02,
+   "run": 1,
+   "id": "h08",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.579489770020379,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_length": 2700,
+     "member": "AC-I/long_stiffened",
+     "sigma_hg": 0,
+     "pressure": 95,
+     "panel_breadth": 720,
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "P": 95.0,
+    "a": 2700.0,
+    "b": 720.0,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.579489770020379,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.72,
+   "run": 1,
+   "id": "h09",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.52843230899145,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_length": 2600,
+     "sigma_hg": 75,
+     "panel_breadth": 650,
+     "reh": 355,
+     "pressure": 160,
+     "member": "AC-II/trans_stiffened"
+    }
+   },
+   "inputs": {
+    "P": 160.0,
+    "a": 2600.0,
+    "b": 650.0,
+    "R_eH": 355.0,
+    "sigma_hg": 75.0,
+    "member": "AC-II, longitudinal member, transversely stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.52843230899145,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.74,
+   "run": 1,
+   "id": "h10",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.009568546446058,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 140,
+     "member": "AC-II/other",
+     "sigma_hg": 0,
+     "panel_length": 3000,
+     "reh": 235,
+     "panel_breadth": 800
+    }
+   },
+   "inputs": {
+    "P": 140.0,
+    "a": 3000.0,
+    "b": 800.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-II, other members"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 10.009568546446058,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.7,
+   "run": 1,
+   "id": "h11",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 9.905903515643974,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "member": "AC-I/long_stiffened",
+     "pressure": 180,
+     "panel_length": 3100,
+     "sigma_hg": -110,
+     "panel_breadth": 760,
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "P": 180.0,
+    "a": 3100.0,
+    "b": 760.0,
+    "R_eH": 355.0,
+    "sigma_hg": -110.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.905903515643974,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.82,
+   "run": 1,
+   "id": "h12",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.139199301509005,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "member": "AC-I/long_stiffened",
+     "sigma_hg": 0,
+     "pressure": 130,
+     "panel_breadth": 700,
+     "reh": 390,
+     "panel_length": 2800
+    }
+   },
+   "inputs": {
+    "P": 130.0,
+    "a": 2800.0,
+    "b": 700.0,
+    "R_eH": 390.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.139199301509005,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.76,
+   "run": 1,
+   "id": "h13",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.780293429327617,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 790,
+     "member": "AC-III/other_watertight",
+     "panel_length": 2500,
+     "pressure": 105,
+     "reh": 235,
+     "sigma_hg": 0
+    }
+   },
+   "inputs": {
+    "P": 105.0,
+    "a": 2500.0,
+    "b": 790.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-III, other watertight boundaries (flooding only)"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.780293429327617,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.77,
+   "run": 1,
+   "id": "h14",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 157.3756613756614,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 315,
+     "span": 2.6,
+     "spacing": 680,
+     "end_fixity": "fixed_horizontal",
+     "sigma_hg": 0,
+     "member": "AC-I/long",
+     "pressure": 110,
+     "profile": "flat_or_T",
+     "pressure_side": "plate"
+    }
+   },
+   "inputs": {
+    "P": 110.0,
+    "s": 680.0,
+    "l_bdg": 2.6,
+    "R_eH": 315.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 157.3756613756614,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.89,
+   "run": 1,
+   "id": "h15",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 433.55169590643277,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "end_fixity": "fixed_horizontal",
+     "reh": 355,
+     "sigma_hg": -95,
+     "profile": "flat_or_T",
+     "spacing": 730,
+     "pressure": 145,
+     "pressure_side": "plate",
+     "span": 3.4,
+     "member": "AC-I/long"
+    }
+   },
+   "inputs": {
+    "P": 145.0,
+    "s": 730.0,
+    "l_bdg": 3.4,
+    "R_eH": 355.0,
+    "sigma_hg": -95.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included.",
+    "Profile was set to bulb profile as stated in the sentence."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 420.9239766081871,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.74,
+   "run": 1,
+   "id": "h16",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 415.4577464788733,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure_side": "plate",
+     "reh": 355,
+     "span": 3.8,
+     "profile": "L",
+     "spacing": 810,
+     "sigma_hg": 0,
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-II/long",
+     "pressure": 125
+    }
+   },
+   "inputs": {
+    "P": 125.0,
+    "s": 810.0,
+    "l_bdg": 3.8,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-II, longitudinal members",
+    "profile": "unsymmetrical (L) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 415.4577464788733,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.59,
+   "run": 1,
+   "id": "h17",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 353.9541984732825,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "profile": "flat_or_T",
+     "reh": 315,
+     "pressure": 80,
+     "spacing": 690,
+     "span": 4.2,
+     "member": "AC-I/long",
+     "sigma_hg": 70,
+     "pressure_side": "stiffener",
+     "end_fixity": "fixed_horizontal"
+    }
+   },
+   "inputs": {
+    "P": 80.0,
+    "s": 690.0,
+    "l_bdg": 4.2,
+    "R_eH": 315.0,
+    "sigma_hg": 70.0,
+    "pressure side": "stiffener",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 353.9541984732825,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.81,
+   "run": 1,
+   "id": "h18",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 371.2709966405376,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 235,
+     "end_fixity": "fixed_vertical_lower",
+     "profile": "flat_or_T",
+     "pressure_side": "plate",
+     "sigma_hg": 0,
+     "spacing": 750,
+     "pressure": 115,
+     "span": 3.1,
+     "member": "AC-II/other"
+    }
+   },
+   "inputs": {
+    "P": 115.0,
+    "s": 750.0,
+    "l_bdg": 3.1,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, lower end of vertical stiffener",
+    "member": "AC-II, other members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 371.2709966405376,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.62,
+   "run": 1,
+   "id": "h19",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 213.9573241852487,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "profile": "bulb",
+     "reh": 315,
+     "span": 2.9,
+     "end_fixity": "simply_supported",
+     "spacing": 640,
+     "pressure_side": "plate",
+     "member": "AC-II/long",
+     "pressure": 90,
+     "sigma_hg": 55
+    }
+   },
+   "inputs": {
+    "P": 90.0,
+    "s": 640.0,
+    "l_bdg": 2.9,
+    "R_eH": 315.0,
+    "sigma_hg": 55.0,
+    "pressure side": "plate",
+    "end fixity": "simply supported ends",
+    "member": "AC-II, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 213.9573241852487,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.78,
+   "run": 1,
+   "id": "h20",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 14.6016,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "service_area": "R0",
+     "block_coefficient": 0.8,
+     "breadth": 32,
+     "reh": 315,
+     "length": 200
+    }
+   },
+   "inputs": {
+    "L": 200.0,
+    "B": 32.0,
+    "C_B": 0.8,
+    "R_eH": 315.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 14.6016,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.63,
+   "run": 1,
+   "id": "h21",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 3.8977167233525027,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "block_coefficient": 0.73,
+     "reh": 235,
+     "length": 130,
+     "breadth": 21,
+     "service_area": "R2"
+    }
+   },
+   "inputs": {
+    "L": 130.0,
+    "B": 21.0,
+    "C_B": 0.73,
+    "R_eH": 235.0,
+    "service area": "R2"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 3.8977167233525027,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.71,
+   "run": 1,
+   "id": "h22",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 69.4638871546044,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 360,
+     "breadth": 51,
+     "block_coefficient": 0.66,
+     "service_area": "R0",
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "L": 360.0,
+    "B": 51.0,
+    "C_B": 0.66,
+    "R_eH": 355.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 69.4638871546044,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.67,
+   "run": 1,
+   "id": "h23",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 62.31332011325865,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "service_area": "R0",
+     "breadth": 28,
+     "length": 175,
+     "block_coefficient": 0.78
+    }
+   },
+   "inputs": {
+    "L": 175.0,
+    "B": 28.0,
+    "C_B": 0.78,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 62.31332011325865,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.6,
+   "run": 1,
+   "id": "h24",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 507.512196675,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "breadth": 58,
+     "length": 330,
+     "block_coefficient": 0.81,
+     "service_area": "RE"
+    }
+   },
+   "inputs": {
+    "L": 330.0,
+    "B": 58.0,
+    "C_B": 0.81,
+    "service area": "RE"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 507.512196675,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.65,
+   "run": 1,
+   "id": "h25",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "sigma_hg": 0,
+     "reh": 355,
+     "panel_length": 3000,
+     "member": "AC-I/long_stiffened",
+     "panel_breadth": 800,
+     "pressure": 0
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.93,
+   "run": 1,
+   "id": "h26",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: a (length of the elementary plate panel (longer side), mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 750,
+     "pressure": 150,
+     "sigma_hg": 0,
+     "panel_length": 2000,
+     "member": "AC-I/long_stiffened",
+     "reh": 315
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.142473485253948,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 3.01,
+   "run": 1,
+   "id": "h27",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "sigma_hg": 0,
+     "reh": 235,
+     "panel_breadth": 760,
+     "pressure": 130,
+     "panel_length": 2800,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.985353188439174,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.71,
+   "run": 1,
+   "id": "h28",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: l_bdg (effective bending span, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 355,
+     "end_fixity": "fixed_horizontal",
+     "span": 2.5,
+     "member": "AC-I/long",
+     "spacing": 720,
+     "sigma_hg": 0,
+     "pressure": 140,
+     "profile": "bulb",
+     "pressure_side": "plate"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 179.20463960231984,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.8,
+   "run": 1,
+   "id": "h29",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: s (stiffener spacing, mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "profile": "flat_or_T",
+     "reh": 355,
+     "sigma_hg": 0,
+     "pressure": 120,
+     "span": 3.3,
+     "pressure_side": "plate",
+     "member": "AC-I/long",
+     "spacing": 800,
+     "end_fixity": "fixed_horizontal"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 288.7158243579122,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.67,
+   "run": 1,
+   "id": "h30",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 315,
+     "sigma_hg": 0,
+     "spacing": 700,
+     "end_fixity": "fixed_horizontal",
+     "span": 3,
+     "member": "AC-II/long",
+     "pressure": 0
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.79,
+   "run": 1,
+   "id": "h31",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: L (rule length, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "shell_bottom",
+     "length": 50,
+     "reh": 355
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 5.98492424049175,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.62,
+   "run": 1,
+   "id": "h32",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 240,
+     "location": "deck_weather_strength",
+     "reh": 235
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.3,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.67,
+   "run": 1,
+   "id": "h33",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: C_B (block coefficient at scantling draught, -).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "service_area": "R0",
+     "reh": 355,
+     "block_coefficient": 0.8,
+     "breadth": 36,
+     "length": 230
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 20.90552247197419,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.62,
+   "run": 1,
+   "id": "h34",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: B (moulded breadth, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "block_coefficient": 0.83,
+     "length": 280,
+     "breadth": 42
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 451.14482290296496,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.62,
+   "run": 1,
+   "id": "h35",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Specified yield stress 550 N/mm2 is outside the valid range (235 to 460 N/mm2) for DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2.",
+   "refused_by": "llm",
+   "raw": {
+    "name": "cannot_calculate",
+    "args": {
+     "is_calculation_request": true,
+     "reason": "Specified yield stress 550 N/mm2 is outside the valid range (235 to 460 N/mm2) for DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2.",
+     "missing_inputs": [
+      "reh"
+     ]
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Specified yield stress 550 N/mm2 is outside the valid range (235 to 460 N/mm2) for DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2.",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 2.77,
+   "run": 1,
+   "id": "h36",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Rule length L = 75 m is outside the applicable range of 90 to 500 m for minimum hull girder moment of inertia (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+   "refused_by": "llm",
+   "raw": {
+    "name": "cannot_calculate",
+    "args": {
+     "missing_inputs": [
+      "length (L must be between 90 and 500 m)"
+     ],
+     "reason": "Rule length L = 75 m is outside the applicable range of 90 to 500 m for minimum hull girder moment of inertia (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+     "is_calculation_request": true
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Rule length L = 75 m is outside the applicable range of 90 to 500 m for minimum hull girder moment of inertia (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 2.67,
+   "run": 1,
+   "id": "h37",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.89,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 275
+    }
+   },
+   "inputs": {
+    "R_eH": 275.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "k obtained by linear interpolation between the values of Table 2."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.89,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.46,
+   "run": 2,
+   "id": "h01",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.62,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 460
+    }
+   },
+   "inputs": {
+    "R_eH": 460.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.68 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.62,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.53,
+   "run": 2,
+   "id": "h02",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.66,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "fatigue_assessed": "yes",
+     "reh": 390
+    }
+   },
+   "inputs": {
+    "R_eH": 390.0,
+    "fatigue assessment": "yes"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.66 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.66,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.55,
+   "run": 2,
+   "id": "h03",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.6,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 140,
+     "reh": 235,
+     "location": "bhd_peak"
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: peak bulkheads",
+    "L": 140.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.6,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.64,
+   "run": 2,
+   "id": "h04",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 12.2216060505571,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 260,
+     "location": "shell_bottom",
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "location": "Shell: keel, bottom, bilge and sea chest boundaries",
+    "L": 260.0,
+    "R_eH": 355.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 12.2216060505571,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.55,
+   "run": 2,
+   "id": "h05",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 5.95,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 190,
+     "location": "bhd_nontight_in_tank",
+     "reh": 235
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: non-tight bulkheads in tanks",
+    "L": 190.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 5.95,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.57,
+   "run": 2,
+   "id": "h06",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.149528259898354,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "reh": 315,
+     "location": "deck_other",
+     "length": 345
+    }
+   },
+   "inputs": {
+    "location": "Deck: other decks",
+    "L": 345.0,
+    "R_eH": 315.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.149528259898354,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.61,
+   "run": 2,
+   "id": "h07",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.597556544139126,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "fatigue_assessed": "no",
+     "length": 210,
+     "location": "side_tsc+6.9_to_9.2",
+     "reh": 390
+    }
+   },
+   "inputs": {
+    "location": "Side shell: TSC + 6.9 m to TSC + 9.2 m",
+    "L": 210.0,
+    "R_eH": 390.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.597556544139126,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.6,
+   "run": 2,
+   "id": "h08",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.579489770020379,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_length": 2700,
+     "member": "AC-I/long_stiffened",
+     "reh": 355,
+     "sigma_hg": 0,
+     "pressure": 95,
+     "panel_breadth": 720
+    }
+   },
+   "inputs": {
+    "P": 95.0,
+    "a": 2700.0,
+    "b": 720.0,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.579489770020379,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.62,
+   "run": 2,
+   "id": "h09",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.52843230899145,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 650,
+     "reh": 355,
+     "pressure": 160,
+     "sigma_hg": 75,
+     "panel_length": 2600,
+     "member": "AC-II/trans_stiffened"
+    }
+   },
+   "inputs": {
+    "P": 160.0,
+    "a": 2600.0,
+    "b": 650.0,
+    "R_eH": 355.0,
+    "sigma_hg": 75.0,
+    "member": "AC-II, longitudinal member, transversely stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.52843230899145,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.92,
+   "run": 2,
+   "id": "h10",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.009568546446058,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "reh": 235,
+     "sigma_hg": 0,
+     "panel_length": 3000,
+     "panel_breadth": 800,
+     "member": "AC-II/other",
+     "pressure": 140
+    }
+   },
+   "inputs": {
+    "P": 140.0,
+    "a": 3000.0,
+    "b": 800.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-II, other members"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 10.009568546446058,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.77,
+   "run": 2,
+   "id": "h11",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 9.905903515643974,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "reh": 355,
+     "sigma_hg": -110,
+     "panel_length": 3100,
+     "pressure": 180,
+     "panel_breadth": 760,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "inputs": {
+    "P": 180.0,
+    "a": 3100.0,
+    "b": 760.0,
+    "R_eH": 355.0,
+    "sigma_hg": -110.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.905903515643974,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.84,
+   "run": 2,
+   "id": "h12",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.139199301509005,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 700,
+     "panel_length": 2800,
+     "reh": 390,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened",
+     "pressure": 130
+    }
+   },
+   "inputs": {
+    "P": 130.0,
+    "a": 2800.0,
+    "b": 700.0,
+    "R_eH": 390.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.139199301509005,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.62,
+   "run": 2,
+   "id": "h13",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.780293429327617,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "reh": 235,
+     "member": "AC-III/other_watertight",
+     "pressure": 105,
+     "panel_breadth": 790,
+     "panel_length": 2500,
+     "sigma_hg": 0
+    }
+   },
+   "inputs": {
+    "P": 105.0,
+    "a": 2500.0,
+    "b": 790.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-III, other watertight boundaries (flooding only)"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.780293429327617,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.52,
+   "run": 2,
+   "id": "h14",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 157.3756613756614,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 315,
+     "pressure_side": "plate",
+     "end_fixity": "fixed_horizontal",
+     "spacing": 680,
+     "span": 2.6,
+     "member": "AC-I/long",
+     "profile": "flat_or_T",
+     "pressure": 110,
+     "sigma_hg": 0
+    }
+   },
+   "inputs": {
+    "P": 110.0,
+    "s": 680.0,
+    "l_bdg": 2.6,
+    "R_eH": 315.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 157.3756613756614,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 3.06,
+   "run": 2,
+   "id": "h15",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 433.55169590643277,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "member": "AC-I/long",
+     "sigma_hg": -95,
+     "pressure": 145,
+     "pressure_side": "plate",
+     "reh": 355,
+     "span": 3.4,
+     "spacing": 730,
+     "end_fixity": "fixed_horizontal",
+     "profile": "flat_or_T"
+    }
+   },
+   "inputs": {
+    "P": 145.0,
+    "s": 730.0,
+    "l_bdg": 3.4,
+    "R_eH": 355.0,
+    "sigma_hg": -95.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included.",
+    "Profile was set to bulb profile as stated in the sentence."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 420.9239766081871,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.55,
+   "run": 2,
+   "id": "h16",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 415.4577464788733,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "span": 3.8,
+     "sigma_hg": 0,
+     "member": "AC-II/long",
+     "pressure": 125,
+     "end_fixity": "fixed_horizontal",
+     "pressure_side": "plate",
+     "spacing": 810,
+     "profile": "L",
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "P": 125.0,
+    "s": 810.0,
+    "l_bdg": 3.8,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-II, longitudinal members",
+    "profile": "unsymmetrical (L) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 415.4577464788733,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.74,
+   "run": 2,
+   "id": "h17",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 353.9541984732825,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "span": 4.2,
+     "end_fixity": "fixed_horizontal",
+     "pressure_side": "stiffener",
+     "member": "AC-I/long",
+     "spacing": 690,
+     "profile": "flat_or_T",
+     "reh": 315,
+     "sigma_hg": 70,
+     "pressure": 80
+    }
+   },
+   "inputs": {
+    "P": 80.0,
+    "s": 690.0,
+    "l_bdg": 4.2,
+    "R_eH": 315.0,
+    "sigma_hg": 70.0,
+    "pressure side": "stiffener",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 353.9541984732825,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.63,
+   "run": 2,
+   "id": "h18",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 371.2709966405376,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 235,
+     "profile": "flat_or_T",
+     "end_fixity": "fixed_vertical_lower",
+     "spacing": 750,
+     "pressure_side": "plate",
+     "sigma_hg": 0,
+     "span": 3.1,
+     "member": "AC-II/other",
+     "pressure": 115
+    }
+   },
+   "inputs": {
+    "P": 115.0,
+    "s": 750.0,
+    "l_bdg": 3.1,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, lower end of vertical stiffener",
+    "member": "AC-II, other members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 371.2709966405376,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.61,
+   "run": 2,
+   "id": "h19",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 213.9573241852487,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 315,
+     "sigma_hg": 55,
+     "member": "AC-II/long",
+     "profile": "bulb",
+     "span": 2.9,
+     "pressure_side": "plate",
+     "spacing": 640,
+     "end_fixity": "simply_supported",
+     "pressure": 90
+    }
+   },
+   "inputs": {
+    "P": 90.0,
+    "s": 640.0,
+    "l_bdg": 2.9,
+    "R_eH": 315.0,
+    "sigma_hg": 55.0,
+    "pressure side": "plate",
+    "end fixity": "simply supported ends",
+    "member": "AC-II, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 213.9573241852487,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.83,
+   "run": 2,
+   "id": "h20",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 14.6016,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "service_area": "R0",
+     "block_coefficient": 0.8,
+     "length": 200,
+     "reh": 315,
+     "breadth": 32
+    }
+   },
+   "inputs": {
+    "L": 200.0,
+    "B": 32.0,
+    "C_B": 0.8,
+    "R_eH": 315.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 14.6016,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.57,
+   "run": 2,
+   "id": "h21",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 3.8977167233525027,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "service_area": "R2",
+     "length": 130,
+     "breadth": 21,
+     "reh": 235,
+     "block_coefficient": 0.73
+    }
+   },
+   "inputs": {
+    "L": 130.0,
+    "B": 21.0,
+    "C_B": 0.73,
+    "R_eH": 235.0,
+    "service area": "R2"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 3.8977167233525027,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.54,
+   "run": 2,
+   "id": "h22",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 69.4638871546044,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "service_area": "R0",
+     "reh": 355,
+     "breadth": 51,
+     "block_coefficient": 0.66,
+     "length": 360
+    }
+   },
+   "inputs": {
+    "L": 360.0,
+    "B": 51.0,
+    "C_B": 0.66,
+    "R_eH": 355.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 69.4638871546044,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.71,
+   "run": 2,
+   "id": "h23",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 62.31332011325865,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 175,
+     "breadth": 28,
+     "service_area": "R0",
+     "block_coefficient": 0.78
+    }
+   },
+   "inputs": {
+    "L": 175.0,
+    "B": 28.0,
+    "C_B": 0.78,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 62.31332011325865,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.61,
+   "run": 2,
+   "id": "h24",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 507.512196675,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "breadth": 58,
+     "block_coefficient": 0.81,
+     "service_area": "RE",
+     "length": 330
+    }
+   },
+   "inputs": {
+    "L": 330.0,
+    "B": 58.0,
+    "C_B": 0.81,
+    "service area": "RE"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 507.512196675,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.66,
+   "run": 2,
+   "id": "h25",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened",
+     "panel_breadth": 800,
+     "pressure": 0,
+     "reh": 355,
+     "panel_length": 3000
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.64,
+   "run": 2,
+   "id": "h26",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: a (length of the elementary plate panel (longer side), mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 750,
+     "sigma_hg": 0,
+     "panel_length": 20000,
+     "reh": 315,
+     "pressure": 150,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.142473485253948,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.92,
+   "run": 2,
+   "id": "h27",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "member": "AC-I/long_stiffened",
+     "pressure": 130,
+     "panel_length": 2800,
+     "panel_breadth": 760,
+     "reh": 235,
+     "sigma_hg": 0
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.985353188439174,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.53,
+   "run": 2,
+   "id": "h28",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: l_bdg (effective bending span, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "reh": 355,
+     "pressure_side": "plate",
+     "sigma_hg": 0,
+     "pressure": 140,
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "span": 2.5,
+     "spacing": 720,
+     "profile": "bulb"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 179.20463960231984,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.66,
+   "run": 2,
+   "id": "h29",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: s (stiffener spacing, mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure_side": "plate",
+     "reh": 355,
+     "sigma_hg": 0,
+     "end_fixity": "fixed_horizontal",
+     "span": 3.3,
+     "profile": "flat_or_T",
+     "member": "AC-I/long",
+     "pressure": 120,
+     "spacing": 1000
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 360.8947804473902,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.92,
+   "run": 2,
+   "id": "h30",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 0,
+     "sigma_hg": 0,
+     "reh": 315,
+     "member": "AC-II/long",
+     "spacing": 700,
+     "end_fixity": "fixed_horizontal",
+     "span": 3
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.63,
+   "run": 2,
+   "id": "h31",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: L (rule length, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "shell_bottom",
+     "length": 500,
+     "reh": 355
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 13.4095454429505,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.54,
+   "run": 2,
+   "id": "h32",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 240,
+     "reh": 235,
+     "location": "deck_weather_strength"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.3,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.43,
+   "run": 2,
+   "id": "h33",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: C_B (block coefficient at scantling draught, -).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "breadth": 36,
+     "reh": 355,
+     "length": 230,
+     "block_coefficient": 0.8,
+     "service_area": "R0"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 20.90552247197419,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.45,
+   "run": 2,
+   "id": "h34",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: B (moulded breadth, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "breadth": 45,
+     "length": 280,
+     "block_coefficient": 0.83
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 483.3694531103196,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.48,
+   "run": 2,
+   "id": "h35",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Specified yield stress 550 N/mm2 is outside the valid range of 235 to 460 N/mm2.",
+   "refused_by": "llm",
+   "raw": {
+    "name": "cannot_calculate",
+    "args": {
+     "is_calculation_request": true,
+     "missing_inputs": [
+      "reh"
+     ],
+     "reason": "Specified yield stress 550 N/mm2 is outside the valid range of 235 to 460 N/mm2."
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Specified yield stress 550 N/mm2 is outside the valid range of 235 to 460 N/mm2.",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 2.65,
+   "run": 2,
+   "id": "h36",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Rule length L is 75 m, but hull_girder_min_inertia requires L to be between 90 and 500 m (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+   "refused_by": "llm",
+   "raw": {
+    "name": "cannot_calculate",
+    "args": {
+     "is_calculation_request": true,
+     "reason": "Rule length L is 75 m, but hull_girder_min_inertia requires L to be between 90 and 500 m (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+     "missing_inputs": [
+      "length"
+     ]
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Rule length L is 75 m, but hull_girder_min_inertia requires L to be between 90 and 500 m (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 2.59,
+   "run": 2,
+   "id": "h37",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.89,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 275
+    }
+   },
+   "inputs": {
+    "R_eH": 275.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "k obtained by linear interpolation between the values of Table 2."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.89,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.53,
+   "run": 3,
+   "id": "h01",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.62,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 460
+    }
+   },
+   "inputs": {
+    "R_eH": 460.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.68 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.62,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.54,
+   "run": 3,
+   "id": "h02",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.66,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "fatigue_assessed": "yes",
+     "reh": 390
+    }
+   },
+   "inputs": {
+    "R_eH": 390.0,
+    "fatigue assessment": "yes"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.66 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.66,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.55,
+   "run": 3,
+   "id": "h03",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.6,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "bhd_peak",
+     "length": 140,
+     "reh": 235
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: peak bulkheads",
+    "L": 140.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.6,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.59,
+   "run": 3,
+   "id": "h04",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 12.2216060505571,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 260,
+     "location": "shell_bottom",
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "location": "Shell: keel, bottom, bilge and sea chest boundaries",
+    "L": 260.0,
+    "R_eH": 355.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 12.2216060505571,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.64,
+   "run": 3,
+   "id": "h05",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 5.95,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "bhd_nontight_in_tank",
+     "length": 190,
+     "reh": 235
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: non-tight bulkheads in tanks",
+    "L": 190.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 5.95,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.62,
+   "run": 3,
+   "id": "h06",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.149528259898354,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 345,
+     "location": "deck_other",
+     "reh": 315
+    }
+   },
+   "inputs": {
+    "location": "Deck: other decks",
+    "L": 345.0,
+    "R_eH": 315.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.149528259898354,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.8,
+   "run": 3,
+   "id": "h07",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.597556544139126,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "fatigue_assessed": "no",
+     "length": 210,
+     "reh": 390,
+     "location": "side_tsc+6.9_to_9.2"
+    }
+   },
+   "inputs": {
+    "location": "Side shell: TSC + 6.9 m to TSC + 9.2 m",
+    "L": 210.0,
+    "R_eH": 390.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.597556544139126,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.9,
+   "run": 3,
+   "id": "h08",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.579489770020379,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened",
+     "reh": 355,
+     "panel_length": 2700,
+     "pressure": 95,
+     "panel_breadth": 720
+    }
+   },
+   "inputs": {
+    "P": 95.0,
+    "a": 2700.0,
+    "b": 720.0,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.579489770020379,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.75,
+   "run": 3,
+   "id": "h09",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.52843230899145,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "reh": 355,
+     "sigma_hg": 75,
+     "pressure": 160,
+     "panel_length": 2600,
+     "member": "AC-II/trans_stiffened",
+     "panel_breadth": 650
+    }
+   },
+   "inputs": {
+    "P": 160.0,
+    "a": 2600.0,
+    "b": 650.0,
+    "R_eH": 355.0,
+    "sigma_hg": 75.0,
+    "member": "AC-II, longitudinal member, transversely stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.52843230899145,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.91,
+   "run": 3,
+   "id": "h10",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.009568546446058,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "member": "AC-II/other",
+     "panel_length": 3000,
+     "panel_breadth": 800,
+     "pressure": 140,
+     "sigma_hg": 0,
+     "reh": 235
+    }
+   },
+   "inputs": {
+    "P": 140.0,
+    "a": 3000.0,
+    "b": 800.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-II, other members"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 10.009568546446058,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.7,
+   "run": 3,
+   "id": "h11",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 9.905903515643974,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_length": 3100,
+     "reh": 355,
+     "member": "AC-I/long_stiffened",
+     "sigma_hg": -110,
+     "panel_breadth": 760,
+     "pressure": 180
+    }
+   },
+   "inputs": {
+    "P": 180.0,
+    "a": 3100.0,
+    "b": 760.0,
+    "R_eH": 355.0,
+    "sigma_hg": -110.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.905903515643974,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.85,
+   "run": 3,
+   "id": "h12",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.139199301509005,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_length": 2800,
+     "member": "AC-I/long_stiffened",
+     "pressure": 130,
+     "panel_breadth": 700,
+     "sigma_hg": 0,
+     "reh": 390
+    }
+   },
+   "inputs": {
+    "P": 130.0,
+    "a": 2800.0,
+    "b": 700.0,
+    "R_eH": 390.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.139199301509005,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.76,
+   "run": 3,
+   "id": "h13",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.780293429327617,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "reh": 235,
+     "member": "AC-III/other_watertight",
+     "sigma_hg": 0,
+     "pressure": 105,
+     "panel_breadth": 790,
+     "panel_length": 2500
+    }
+   },
+   "inputs": {
+    "P": 105.0,
+    "a": 2500.0,
+    "b": 790.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-III, other watertight boundaries (flooding only)"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.780293429327617,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 4.6,
+   "run": 3,
+   "id": "h14",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 157.3756613756614,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "member": "AC-I/long",
+     "end_fixity": "fixed_horizontal",
+     "span": 2.6,
+     "spacing": 680,
+     "reh": 315,
+     "profile": "flat_or_T",
+     "sigma_hg": 0,
+     "pressure": 110,
+     "pressure_side": "plate"
+    }
+   },
+   "inputs": {
+    "P": 110.0,
+    "s": 680.0,
+    "l_bdg": 2.6,
+    "R_eH": 315.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 157.3756613756614,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.63,
+   "run": 3,
+   "id": "h15",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 433.55169590643277,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 145,
+     "reh": 355,
+     "span": 3.4,
+     "end_fixity": "fixed_horizontal",
+     "spacing": 730,
+     "profile": "flat_or_T",
+     "pressure_side": "plate",
+     "sigma_hg": -95,
+     "member": "AC-I/long"
+    }
+   },
+   "inputs": {
+    "P": 145.0,
+    "s": 730.0,
+    "l_bdg": 3.4,
+    "R_eH": 355.0,
+    "sigma_hg": -95.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included.",
+    "Profile was set to bulb profile as stated in the sentence."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 420.9239766081871,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.58,
+   "run": 3,
+   "id": "h16",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 415.4577464788733,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "sigma_hg": 0,
+     "pressure_side": "plate",
+     "end_fixity": "fixed_horizontal",
+     "spacing": 810,
+     "profile": "L",
+     "span": 3.8,
+     "member": "AC-II/long",
+     "reh": 355,
+     "pressure": 125
+    }
+   },
+   "inputs": {
+    "P": 125.0,
+    "s": 810.0,
+    "l_bdg": 3.8,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-II, longitudinal members",
+    "profile": "unsymmetrical (L) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 415.4577464788733,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.78,
+   "run": 3,
+   "id": "h17",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 353.9541984732825,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "profile": "flat_or_T",
+     "pressure_side": "stiffener",
+     "pressure": 80,
+     "spacing": 690,
+     "span": 4.2,
+     "sigma_hg": 70,
+     "reh": 315
+    }
+   },
+   "inputs": {
+    "P": 80.0,
+    "s": 690.0,
+    "l_bdg": 4.2,
+    "R_eH": 315.0,
+    "sigma_hg": 70.0,
+    "pressure side": "stiffener",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 353.9541984732825,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.64,
+   "run": 3,
+   "id": "h18",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 371.2709966405376,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "end_fixity": "fixed_vertical_lower",
+     "sigma_hg": 0,
+     "pressure": 115,
+     "profile": "flat_or_T",
+     "spacing": 750,
+     "member": "AC-II/other",
+     "pressure_side": "plate",
+     "reh": 235,
+     "span": 3.1
+    }
+   },
+   "inputs": {
+    "P": 115.0,
+    "s": 750.0,
+    "l_bdg": 3.1,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, lower end of vertical stiffener",
+    "member": "AC-II, other members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 371.2709966405376,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.83,
+   "run": 3,
+   "id": "h19",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 213.9573241852487,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 90,
+     "reh": 315,
+     "pressure_side": "plate",
+     "spacing": 640,
+     "profile": "bulb",
+     "sigma_hg": 55,
+     "end_fixity": "simply_supported",
+     "member": "AC-II/long",
+     "span": 2.9
+    }
+   },
+   "inputs": {
+    "P": 90.0,
+    "s": 640.0,
+    "l_bdg": 2.9,
+    "R_eH": 315.0,
+    "sigma_hg": 55.0,
+    "pressure side": "plate",
+    "end fixity": "simply supported ends",
+    "member": "AC-II, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 213.9573241852487,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.62,
+   "run": 3,
+   "id": "h20",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 14.6016,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "reh": 315,
+     "service_area": "R0",
+     "block_coefficient": 0.8,
+     "breadth": 32,
+     "length": 200
+    }
+   },
+   "inputs": {
+    "L": 200.0,
+    "B": 32.0,
+    "C_B": 0.8,
+    "R_eH": 315.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 14.6016,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.63,
+   "run": 3,
+   "id": "h21",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 3.8977167233525027,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "block_coefficient": 0.73,
+     "reh": 235,
+     "service_area": "R2",
+     "breadth": 21,
+     "length": 130
+    }
+   },
+   "inputs": {
+    "L": 130.0,
+    "B": 21.0,
+    "C_B": 0.73,
+    "R_eH": 235.0,
+    "service area": "R2"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 3.8977167233525027,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.86,
+   "run": 3,
+   "id": "h22",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 69.4638871546044,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "breadth": 51,
+     "reh": 355,
+     "service_area": "R0",
+     "block_coefficient": 0.66,
+     "length": 360
+    }
+   },
+   "inputs": {
+    "L": 360.0,
+    "B": 51.0,
+    "C_B": 0.66,
+    "R_eH": 355.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 69.4638871546044,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.66,
+   "run": 3,
+   "id": "h23",
+   "difficulty": "medium",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 62.31332011325865,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "block_coefficient": 0.78,
+     "breadth": 28,
+     "service_area": "R0",
+     "length": 175
+    }
+   },
+   "inputs": {
+    "L": 175.0,
+    "B": 28.0,
+    "C_B": 0.78,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 62.31332011325865,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.67,
+   "run": 3,
+   "id": "h24",
+   "difficulty": "easy",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 507.512196675,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "block_coefficient": 0.81,
+     "length": 330,
+     "service_area": "RE",
+     "breadth": 58
+    }
+   },
+   "inputs": {
+    "L": 330.0,
+    "B": 58.0,
+    "C_B": 0.81,
+    "service area": "RE"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 507.512196675,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 2.65,
+   "run": 3,
+   "id": "h25",
+   "difficulty": "hard",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 800,
+     "reh": 355,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened",
+     "pressure": 0,
+     "panel_length": 3000
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.74,
+   "run": 3,
+   "id": "h26",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: a (length of the elementary plate panel (longer side), mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_breadth": 750,
+     "pressure": 150,
+     "sigma_hg": 0,
+     "reh": 315,
+     "member": "AC-I/long_stiffened",
+     "panel_length": 1000
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.705799080428326,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.66,
+   "run": 3,
+   "id": "h27",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "panel_length": 2800,
+     "reh": 235,
+     "member": "AC-I/long_stiffened",
+     "sigma_hg": 0,
+     "pressure": 130,
+     "panel_breadth": 760
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.985353188439174,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.55,
+   "run": 3,
+   "id": "h28",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: l_bdg (effective bending span, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 140,
+     "pressure_side": "plate",
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "sigma_hg": 0,
+     "spacing": 720,
+     "span": 2.5,
+     "reh": 355,
+     "profile": "bulb"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 179.20463960231984,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.77,
+   "run": 3,
+   "id": "h29",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: s (stiffener spacing, mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "span": 3.3,
+     "spacing": 800,
+     "profile": "flat_or_T",
+     "member": "AC-I/long",
+     "pressure_side": "plate",
+     "reh": 355,
+     "sigma_hg": 0,
+     "pressure": 120,
+     "end_fixity": "fixed_horizontal"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 288.7158243579122,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.53,
+   "run": 3,
+   "id": "h30",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "end_fixity": "fixed_horizontal",
+     "pressure": 0,
+     "reh": 315,
+     "member": "AC-II/long",
+     "sigma_hg": 0,
+     "spacing": 700,
+     "span": 3
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.63,
+   "run": 3,
+   "id": "h31",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: L (rule length, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 1,
+     "location": "shell_bottom",
+     "reh": 355
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 4.529698484809835,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.68,
+   "run": 3,
+   "id": "h32",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "length": 240,
+     "reh": 235,
+     "location": "deck_weather_strength"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.3,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.51,
+   "run": 3,
+   "id": "h33",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: C_B (block coefficient at scantling draught, -).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "breadth": 36,
+     "reh": 355,
+     "service_area": "R0",
+     "length": 230,
+     "block_coefficient": 0.8
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 20.90552247197419,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.7,
+   "run": 3,
+   "id": "h34",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: B (moulded breadth, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "block_coefficient": 0.83,
+     "length": 280,
+     "breadth": 45
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 483.3694531103196,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 2.61,
+   "run": 3,
+   "id": "h35",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Specified minimum yield stress of 550 N/mm2 is outside the applicable range of 235 to 460 N/mm2 for material factor k (DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2).",
+   "refused_by": "llm",
+   "raw": {
+    "name": "cannot_calculate",
+    "args": {
+     "reason": "Specified minimum yield stress of 550 N/mm2 is outside the applicable range of 235 to 460 N/mm2 for material factor k (DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2).",
+     "is_calculation_request": true,
+     "missing_inputs": [
+      "R_eH"
+     ]
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Specified minimum yield stress of 550 N/mm2 is outside the applicable range of 235 to 460 N/mm2 for material factor k (DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2).",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 2.99,
+   "run": 3,
+   "id": "h36",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Rule length L = 75 m is below the applicable range of 90 m to 500 m for the minimum hull girder moment of inertia (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+   "refused_by": "llm",
+   "raw": {
+    "name": "cannot_calculate",
+    "args": {
+     "missing_inputs": [
+      "length"
+     ],
+     "is_calculation_request": true,
+     "reason": "Rule length L = 75 m is below the applicable range of 90 m to 500 m for the minimum hull girder moment of inertia (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2])."
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Rule length L = 75 m is below the applicable range of 90 m to 500 m for the minimum hull girder moment of inertia (DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]).",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 2.73,
+   "run": 3,
+   "id": "h37",
+   "difficulty": "refuse",
+   "model": "gemini / gemini-3.5-flash-lite",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  }
+ ]
+}

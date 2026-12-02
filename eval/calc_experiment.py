@@ -8,6 +8,9 @@ eval/calc_experiment.py — 계산 문제 세트로 계산 방식별 정확도 �
     B3c: B3과 같은 발췌문으로 LLM이 파이썬 코드를 써서 계산
     C  : LLM은 함수 선택과 입력값 추출만, 계산은 검증한 파이썬 공식 엔진 (calc.py)
 
+    C는 LLM이 뽑은 값을 계산 전에 문장과 대조한다(guard.py). 모델을 다시 부르지 않고, 같은 호출을 대조 없이
+    계산했을 때의 결과(unguarded)도 함께 채점해 안전장치의 효과만 따로 본다.
+
     A, B, B2에는 공식 6개에 필요한 발췌문을 모두 준다(eval/formula_context.py). 검색 오류의 영향은 빼고
     "계산을 누가, 무엇을 보고 하느냐"의 차이만 본다. 모델은 서비스와 같은 LLM(.env 설정)이다.
 
@@ -17,6 +20,7 @@ eval/calc_experiment.py — 계산 문제 세트로 계산 방식별 정확도 �
 
 실행:  python eval/calc_experiment.py --condition A --runs 3
        python eval/calc_experiment.py --condition C --runs 1 --tag local     (로컬 모델 등 다른 모델로 비교할 때)
+       python eval/calc_experiment.py --condition C --questions calc_heldout --tag heldout   (다른 문제 세트)
 결과:  eval/results/calc_<조건>[_<tag>].md, .json
        문제를 하나 풀 때마다 calc_<...>.partial.jsonl 에 남기고, 중간에 끊기면 같은 명령으로 이어서 돈다
 """
@@ -34,7 +38,6 @@ sys.path.insert(0, str(EVAL_DIR.parent))
 from formulas import FORMULAS  # noqa: E402
 from formulas.core import fmt  # noqa: E402
 
-QUESTIONS = EVAL_DIR / "calc_questions.jsonl"
 UNITS = ("Give the result in the unit the rule formula produces: k without unit, plate thickness in mm, "
          "stiffener section modulus in cm3, hull girder section modulus in m3, moment of inertia in m4.")
 
@@ -155,13 +158,23 @@ def run_code(question, kind="formula"):
             "clause": str(output.get("clause") or ""), "reason": output.get("refuse"), "raw": code}
 
 
+def engine_record(out, call):
+    record = {"status": out["status"], "value": None, "clause": "", "reason": out.get("reason"),
+              "refused_by": out.get("by"), "raw": call}
+    if out["status"] == "calculated":
+        record["value"], record["clause"] = out["result"].value, out["result"].ref
+        record["inputs"], record["notes"] = out["result"].inputs, out["result"].notes
+    return record
+
+
 def run_engine(question):
     import calc
     out = calc.solve(question["question"])
-    record = {"status": out["status"], "value": None, "clause": "", "reason": out.get("reason"),
-              "refused_by": out.get("by"), "raw": out["call"]}
-    if out["status"] == "calculated":
-        record["value"], record["clause"] = out["result"].value, out["result"].ref
+    record = engine_record(out, out["call"])
+    if out["call"]:                               # 같은 호출을 문장 대조 없이 계산했을 때
+        plain = engine_record(calc.dispatch(out["call"]), out["call"])
+        record["unguarded"] = {k: plain[k] for k in ("status", "value", "clause", "reason")}
+        record["unguarded"].update(score(question, plain))
     return record
 
 
@@ -213,11 +226,34 @@ def run_once(runner, q):
     return record
 
 
+def guard_lines(records, levels):
+    """같은 모델 호출을 문장 대조 없이 / 대조하고 계산했을 때의 비교표 (조건 C만)"""
+    rows = [r for r in records if "unguarded" in r]
+    if not rows:
+        return []
+
+    def line(name, get):
+        def pct(some):
+            return f"{100 * sum(get(r)['correct'] for r in some) / len(some):.1f}%" if some else "-"
+        refuse = [r for r in rows if r["difficulty"] == "refuse"]
+        value = [r for r in rows if r["difficulty"] != "refuse"]
+        wrong = sum(get(r)["status"] == "calculated" and not get(r)["correct"] for r in value)
+        blocked = sum(get(r)["status"] != "calculated" for r in value)
+        return (f"| {name} | {pct(rows)} | " + " | ".join(pct([r for r in rows if r["difficulty"] == lv]) for lv in levels) +
+                f" | {sum(get(r)['fabricated'] for r in refuse)}/{len(refuse)} | {wrong}/{len(value)} | {blocked}/{len(value)} |")
+
+    return ["## 안전장치(문장 대조) 있음 / 없음, 같은 모델 호출", "",
+            "| | 전체 | " + " | ".join(levels) + " | 지어낸 값 | 값 문제에 틀린 숫자 | 값 문제인데 계산 안 함 |",
+            "|---" * 8 + "|---|",
+            line("없음", lambda r: r["unguarded"]), line("있음", lambda r: r), ""]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--condition", required=True, choices=list(CONDITIONS))
     parser.add_argument("--runs", type=int, default=3, help="LLM 답이 매번 달라서 여러 번 돌려 평균을 낸다")
     parser.add_argument("--tag", default="", help="결과 파일 이름 뒤에 붙일 말 (다른 모델의 결과를 덮어쓰지 않게)")
+    parser.add_argument("--questions", default="calc_questions", help="문제 파일 이름 (eval/<이름>.jsonl)")
     args = parser.parse_args()
     from llm import MODEL, PROVIDER
     model = f"{PROVIDER} / {MODEL}"
@@ -227,7 +263,7 @@ def main():
     partial = out / f"{name}.partial.jsonl"
     print(f"model: {model}", flush=True)
     label, runner = CONDITIONS[args.condition]
-    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    questions = [json.loads(line) for line in (EVAL_DIR / f"{args.questions}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 
     saved = {}
     if partial.exists():
@@ -261,7 +297,7 @@ def main():
     value_rows = [r for r in records if r["difficulty"] != "refuse"]
     refuse_rows = [r for r in records if r["difficulty"] == "refuse"]
     summary = {
-        "condition": args.condition, "label": label, "model": model, "runs": args.runs, "questions": len(questions),
+        "condition": args.condition, "label": label, "model": model, "question_set": args.questions, "runs": args.runs, "questions": len(questions),
         "accuracy": pct(records), "accuracy_min": min(per_run), "accuracy_max": max(per_run),
         **{lv: pct([r for r in records if r["difficulty"] == lv]) for lv in levels},
         "clause_ok": pct(value_rows, "formula_ok"),
@@ -270,14 +306,14 @@ def main():
         "seconds": sum(r["seconds"] for r in records) / len(records),
     }
     lines = [f"# 계산 정확도: 조건 {args.condition}", "", f"- 방식: {label}", f"- 모델: {model}",
-             f"- 문제 {len(questions)}개 x {args.runs}회, 정답과 1% 이내면 맞음 (괄호는 회차별 최저~최고)", "",
+             f"- 문제 {args.questions} {len(questions)}개 x {args.runs}회, 정답과 1% 이내면 맞음 (괄호는 회차별 최저~최고)", "",
              "| 전체 | easy | medium | hard | refuse | 근거 조항 정확 | 지어낸 값 | 오류 | 평균 시간(초) |",
              "|---|---|---|---|---|---|---|---|---|",
              f"| {summary['accuracy']:.1f}% ({summary['accuracy_min']:.0f}~{summary['accuracy_max']:.0f}) | " +
              " | ".join(f"{summary[lv]:.1f}%" for lv in levels) +
              f" | {summary['clause_ok']:.1f}% | {summary['fabricated']}/{summary['refuse_total']} | {summary['errors']}"
              f" | {summary['seconds']:.1f} |", "",
-             "## 틀린 답", "", "| 회차 | id | 난이도 | 상태 | 받은 값 | 정답 | 근거 조항 / 이유 |", "|---|---|---|---|---|---|---|"]
+             *guard_lines(records, levels), "## 틀린 답", "", "| 회차 | id | 난이도 | 상태 | 받은 값 | 정답 | 근거 조항 / 이유 |", "|---|---|---|---|---|---|---|"]
     answers = {q["id"]: q for q in questions}
     for r in records:
         if not r["correct"]:

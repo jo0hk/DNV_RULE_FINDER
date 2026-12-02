@@ -125,12 +125,13 @@ QUESTIONS = [
 ]
 
 
-def main():
-    rows, md = [], ["# 계산 문제 세트", "",
-                    f"- 문제 {len(QUESTIONS)}개, 정답은 formulas 엔진으로 계산, 정답과 {TOLERANCE:.0%} 안이면 맞음",
+def build(questions, stem, title, remarks=()):
+    """문제 목록의 정답을 엔진으로 계산해 eval/<stem>.jsonl, eval/<stem>.md 로 저장한다"""
+    rows, md = [], [f"# {title}", "", *remarks,
+                    f"- 문제 {len(questions)}개, 정답은 formulas 엔진으로 계산, 정답과 {TOLERANCE:.0%} 안이면 맞음",
                     "- refuse: 계산하지 말고 범위 밖이거나 값이 빠졌다고 답해야 맞음", "",
                     "| id | 난이도 | 질문 | 공식 | 정답 | 메모 |", "|---|---|---|---|---|---|"]
-    for qid, level, question, formula, inputs, note in QUESTIONS:
+    for qid, level, question, formula, inputs, note in questions:
         row = {"id": qid, "difficulty": level, "question": question, "formula": formula, "inputs": inputs, "note": note,
                "tolerance": TOLERANCE}
         try:
@@ -147,12 +148,12 @@ def main():
             shown = "계산 거부"
         rows.append(row)
         md.append(f"| {qid} | {level} | {question} | {formula} | {shown} | {note.replace('|', '')} |")
-    (EVAL_DIR / "calc_questions.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    (EVAL_DIR / f"{stem}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     counts = {lv: sum(1 for r in rows if r["difficulty"] == lv) for lv in ("easy", "medium", "hard", "refuse")}
     md[2:2] = [f"- 난이도: " + ", ".join(f"{k} {v}" for k, v in counts.items())]
-    (EVAL_DIR / "calc_questions.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"문제 {len(rows)}개 {counts} -> eval/calc_questions.jsonl, eval/calc_questions.md")
+    (EVAL_DIR / f"{stem}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"문제 {len(rows)}개 {counts} -> eval/{stem}.jsonl, eval/{stem}.md")
 
 
 if __name__ == "__main__":
-    main()
+    build(QUESTIONS, "calc_questions", "계산 문제 세트")

@@ -1,0 +1,1514 @@
+{
+ "summary": {
+  "condition": "C",
+  "label": "LLM selects function and inputs, verified Python engine calculates",
+  "model": "ollama / qwen3.5:4b",
+  "question_set": "calc_heldout",
+  "runs": 1,
+  "questions": 37,
+  "accuracy": 81.08108108108108,
+  "accuracy_min": 81.08108108108108,
+  "accuracy_max": 81.08108108108108,
+  "easy": 100.0,
+  "medium": 60.0,
+  "hard": 66.66666666666667,
+  "refuse": 100.0,
+  "clause_ok": 80.0,
+  "fabricated": 0,
+  "refuse_total": 12,
+  "errors": 0,
+  "seconds": 90.73837837837839
+ },
+ "records": [
+  {
+   "status": "calculated",
+   "value": 0.89,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 275
+    }
+   },
+   "inputs": {
+    "R_eH": 275.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "k obtained by linear interpolation between the values of Table 2."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.89,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 218.05,
+   "run": 1,
+   "id": "h01",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.62,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 460,
+     "fatigue_assessed": "no"
+    }
+   },
+   "inputs": {
+    "R_eH": 460.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.68 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.62,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 62.01,
+   "run": 1,
+   "id": "h02",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.66,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 390,
+     "fatigue_assessed": "yes"
+    }
+   },
+   "inputs": {
+    "R_eH": 390.0,
+    "fatigue assessment": "yes"
+   },
+   "notes": [
+    "Between 355 and 460 N/mm2 the 390 N/mm2 point is 0.66 (Table 2 note 1: 0.66 only with a fatigue assessment)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.66,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 61.92,
+   "run": 1,
+   "id": "h03",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.6,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "bhd_peak",
+     "length": 140,
+     "reh": 235
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: peak bulkheads",
+    "L": 140.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.6,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 71.14,
+   "run": 1,
+   "id": "h04",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 0.72,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 355,
+     "fatigue_assessed": "no"
+    }
+   },
+   "inputs": {
+    "R_eH": 355.0,
+    "fatigue assessment": "no"
+   },
+   "notes": [],
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.72,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.2] Table 2",
+    "reason": null,
+    "correct": false,
+    "formula_ok": false,
+    "fabricated": false
+   },
+   "seconds": 79.58,
+   "run": 1,
+   "id": "h05",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": false,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 5.95,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "bhd_nontight_in_tank",
+     "length": 190,
+     "reh": 235
+    }
+   },
+   "inputs": {
+    "location": "Bulkheads: non-tight bulkheads in tanks",
+    "L": 190.0,
+    "R_eH": 235.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 5.95,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 76.24,
+   "run": 1,
+   "id": "h06",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.149528259898354,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "deck_other",
+     "length": 345,
+     "reh": 315
+    }
+   },
+   "inputs": {
+    "location": "Deck: other decks",
+    "L": 345.0,
+    "R_eH": 315.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.149528259898354,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 77.63,
+   "run": 1,
+   "id": "h07",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.597556544139126,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "side_tsc+6.9_to_9.2",
+     "length": 210,
+     "reh": 390,
+     "fatigue_assessed": "no"
+    }
+   },
+   "inputs": {
+    "location": "Side shell: TSC + 6.9 m to TSC + 9.2 m",
+    "L": 210.0,
+    "R_eH": 390.0
+   },
+   "notes": [
+    "Net thickness (corrosion addition not included).",
+    "Footnotes 1)-9) of Table 1 (e.g. reductions above 1.7 Cw from the waterline, 5.0 mm cap for some watertight bulkheads) are not applied; check them for the actual member."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.597556544139126,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 83.11,
+   "run": 1,
+   "id": "h08",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 6.579489770020379,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 95,
+     "panel_length": 2700,
+     "panel_breadth": 720,
+     "reh": 355,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "inputs": {
+    "P": 95.0,
+    "a": 2700.0,
+    "b": 720.0,
+    "R_eH": 355.0,
+    "sigma_hg": 0.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.579489770020379,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 81.09,
+   "run": 1,
+   "id": "h09",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.094896128998833,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 160,
+     "panel_length": 2600,
+     "panel_breadth": 650,
+     "reh": 390,
+     "sigma_hg": 75,
+     "member": "AC-II/long_stiffened"
+    }
+   },
+   "inputs": {
+    "P": 160.0,
+    "a": 2600.0,
+    "b": 650.0,
+    "R_eH": 355.0,
+    "sigma_hg": 75.0,
+    "member": "AC-II, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately.",
+    "R_eH was set to 355 N/mm2 for D36 from DNV-RU-SHIP Pt.3 Ch.3 Sec.1 [2.1.4] Table 1 (the language model read 390 N/mm2)."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.748951835447708,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 75.59,
+   "run": 1,
+   "id": "h10",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 10.009568546446058,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 140,
+     "panel_length": 3000,
+     "panel_breadth": 800,
+     "reh": 235,
+     "sigma_hg": 0,
+     "member": "AC-II/other"
+    }
+   },
+   "inputs": {
+    "P": 140.0,
+    "a": 3000.0,
+    "b": 800.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-II, other members"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 10.009568546446058,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 87.16,
+   "run": 1,
+   "id": "h11",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 9.905903515643974,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 180,
+     "panel_length": 3100,
+     "panel_breadth": 760,
+     "reh": 355,
+     "sigma_hg": -110,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "inputs": {
+    "P": 180.0,
+    "a": 3100.0,
+    "b": 760.0,
+    "R_eH": 355.0,
+    "sigma_hg": -110.0,
+    "member": "AC-I, longitudinal member, longitudinally stiffened plating"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.905903515643974,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 161.1,
+   "run": 1,
+   "id": "h12",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 0,
+     "panel_length": 2800,
+     "panel_breadth": 700,
+     "reh": 390,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 80.16,
+   "run": 1,
+   "id": "h13",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": false,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 7.780293429327617,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 105,
+     "panel_length": 2500,
+     "panel_breadth": 790,
+     "reh": 235,
+     "sigma_hg": 0,
+     "member": "AC-III/other_watertight"
+    }
+   },
+   "inputs": {
+    "P": 105.0,
+    "a": 2500.0,
+    "b": 790.0,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "member": "AC-III, other watertight boundaries (flooding only)"
+   },
+   "notes": [
+    "Net thickness for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Corrosion addition and the minimum thickness of Sec.3 are checked separately."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 7.780293429327617,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 74.09,
+   "run": 1,
+   "id": "h14",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 157.3756613756614,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 110,
+     "spacing": 680,
+     "span": 2.6,
+     "reh": 315,
+     "sigma_hg": 0,
+     "pressure_side": "plate",
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "profile": "flat_or_T"
+    }
+   },
+   "inputs": {
+    "P": 110.0,
+    "s": 680.0,
+    "l_bdg": 2.6,
+    "R_eH": 315.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-I, longitudinal members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 157.3756613756614,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 103.37,
+   "run": 1,
+   "id": "h15",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+   "refused_by": "engine",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 145,
+     "panel_length": "730",
+     "panel_breadth": "730",
+     "reh": 355,
+     "sigma_hg": -95,
+     "member": "AC-I/long_stiffened",
+     "spacing": 730,
+     "span": 3.4,
+     "end_fixity": "fixed_horizontal",
+     "profile": "flat_or_T"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+    "correct": false,
+    "formula_ok": false,
+    "fabricated": false
+   },
+   "seconds": 96.37,
+   "run": 1,
+   "id": "h16",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": false,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+   "refused_by": "engine",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 125,
+     "panel_length": "810",
+     "panel_breadth": "3800",
+     "reh": 315,
+     "sigma_hg": 0,
+     "member": "AC-II/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+    "correct": false,
+    "formula_ok": false,
+    "fabricated": false
+   },
+   "seconds": 77.93,
+   "run": 1,
+   "id": "h17",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": false,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+   "refused_by": "engine",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 80,
+     "panel_length": "4200",
+     "panel_breadth": "690",
+     "reh": 315,
+     "sigma_hg": 70,
+     "spacing": 690,
+     "span": 4.2,
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "profile": "bulb"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+    "correct": false,
+    "formula_ok": false,
+    "fabricated": false
+   },
+   "seconds": 84.6,
+   "run": 1,
+   "id": "h18",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": false,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 309.392497200448,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 115,
+     "spacing": 750,
+     "span": 3.1,
+     "reh": 235,
+     "sigma_hg": 0,
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-II/other",
+     "profile": "bulb"
+    }
+   },
+   "inputs": {
+    "P": 115.0,
+    "s": 750.0,
+    "l_bdg": 3.1,
+    "R_eH": 235.0,
+    "sigma_hg": 0.0,
+    "pressure side": "plate",
+    "end fixity": "fixed ends, horizontal stiffener or upper end of vertical stiffener",
+    "member": "AC-II, other members",
+    "profile": "flat bar or symmetrical (T) profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included.",
+    "Profile was set to flat bar or symmetrical (T) profile as stated in the sentence."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 318.67427211646145,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 97.46,
+   "run": 1,
+   "id": "h19",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": false,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 213.9573241852487,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 90,
+     "spacing": 640,
+     "span": 2.9,
+     "reh": 315,
+     "sigma_hg": 55,
+     "profile": "bulb",
+     "member": "AC-II/long",
+     "end_fixity": "simply_supported",
+     "pressure_side": "plate"
+    }
+   },
+   "inputs": {
+    "P": 90.0,
+    "s": 640.0,
+    "l_bdg": 2.9,
+    "R_eH": 315.0,
+    "sigma_hg": 55.0,
+    "pressure side": "plate",
+    "end fixity": "simply supported ends",
+    "member": "AC-II, longitudinal members",
+    "profile": "bulb profile"
+   },
+   "notes": [
+    "Net section modulus for one design load set; the rule requires the greatest value over all applicable design load sets (Sec.2 [2.1.3]).",
+    "Stiffeners with end fixity other than Table 5, complex load patterns or grillages: use [1.2] instead.",
+    "Web thickness [1.1.1] and the different-material check [1.1.4] are not included."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 213.9573241852487,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 112.19,
+   "run": 1,
+   "id": "h20",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 14.6016,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 200,
+     "breadth": 32,
+     "block_coefficient": 0.8,
+     "reh": 315,
+     "service_area": "R0"
+    }
+   },
+   "inputs": {
+    "L": 200.0,
+    "B": 32.0,
+    "C_B": 0.8,
+    "R_eH": 315.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 14.6016,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 97.14,
+   "run": 1,
+   "id": "h21",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 3.8977167233525027,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 130,
+     "breadth": 21,
+     "block_coefficient": 0.73,
+     "reh": 235,
+     "service_area": "R2"
+    }
+   },
+   "inputs": {
+    "L": 130.0,
+    "B": 21.0,
+    "C_B": 0.73,
+    "R_eH": 235.0,
+    "service area": "R2"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 3.8977167233525027,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 83.17,
+   "run": 1,
+   "id": "h22",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 69.4638871546044,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 360,
+     "breadth": 51,
+     "block_coefficient": 0.66,
+     "reh": 355
+    }
+   },
+   "inputs": {
+    "L": 360.0,
+    "B": 51.0,
+    "C_B": 0.66,
+    "R_eH": 355.0,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross section modulus at the equivalent deck line and at the bottom, midship.",
+    "k is that of the bottom and deck members contributing to hull girder strength (Ch.5 Sec.2 [1.1.2]).",
+    "The section modulus from the actual bending moments ([1.4]) must also be satisfied."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 69.4638871546044,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 83.42,
+   "run": 1,
+   "id": "h23",
+   "difficulty": "medium",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 62.31332011325865,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 175,
+     "breadth": 28,
+     "block_coefficient": 0.78,
+     "service_area": "R0"
+    }
+   },
+   "inputs": {
+    "L": 175.0,
+    "B": 28.0,
+    "C_B": 0.78,
+    "service area": "R0"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 62.31332011325865,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 74.4,
+   "run": 1,
+   "id": "h24",
+   "difficulty": "easy",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "calculated",
+   "value": 507.512196675,
+   "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+   "reason": null,
+   "refused_by": null,
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 330,
+     "breadth": 58,
+     "block_coefficient": 0.81,
+     "service_area": "RE"
+    }
+   },
+   "inputs": {
+    "L": 330.0,
+    "B": 58.0,
+    "C_B": 0.81,
+    "service area": "RE"
+   },
+   "notes": [
+    "Gross moment of inertia about the horizontal axis at the midship point.",
+    "Applies to self-propelled ships with length above 90 m ([1.5.1])."
+   ],
+   "unguarded": {
+    "status": "calculated",
+    "value": 507.512196675,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": true,
+    "formula_ok": true,
+    "fabricated": false
+   },
+   "seconds": 73.06,
+   "run": 1,
+   "id": "h25",
+   "difficulty": "hard",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": true,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 0,
+     "panel_length": 3000,
+     "panel_breadth": 800,
+     "reh": 355,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.0,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 89.26,
+   "run": 1,
+   "id": "h26",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: b (breadth of the elementary plate panel (stiffener spacing), mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 150,
+     "panel_length": 750,
+     "panel_breadth": 750,
+     "reh": 315,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 6.617409379802856,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.4 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 118.37,
+   "run": 1,
+   "id": "h27",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Missing input: R_eH (specified minimum yield stress of the steel, N/mm2)",
+   "refused_by": "engine",
+   "raw": {
+    "name": "plate_lateral_pressure",
+    "args": {
+     "pressure": 130,
+     "panel_length": 2800,
+     "panel_breadth": 760,
+     "sigma_hg": 0,
+     "member": "AC-I/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Missing input: R_eH (specified minimum yield stress of the steel, N/mm2)",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 95.24,
+   "run": 1,
+   "id": "h28",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: l_bdg (effective bending span, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 140,
+     "spacing": 720,
+     "span": 0.1,
+     "reh": 315,
+     "sigma_hg": 0,
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "profile": "bulb"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 0.3231372549019609,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 99.73,
+   "run": 1,
+   "id": "h29",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: s (stiffener spacing, mm).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 120,
+     "span": 3.3,
+     "spacing": 120,
+     "reh": 355,
+     "sigma_hg": 0,
+     "end_fixity": "fixed_horizontal",
+     "member": "AC-I/long",
+     "profile": "bulb"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 44.60659486329744,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.5 [1.1.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 113.19,
+   "run": 1,
+   "id": "h30",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: P (design pressure for the design load set, kN/m2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "stiffener_section_modulus",
+    "args": {
+     "pressure": 0,
+     "panel_length": "700",
+     "panel_breadth": "700",
+     "reh": 315,
+     "sigma_hg": 0,
+     "member": "AC-II/long_stiffened"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "Unknown input(s) for stiffener_section_modulus: ['panel_breadth', 'panel_length']",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 101.89,
+   "run": 1,
+   "id": "h31",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "L must be a number, got 'None'",
+   "refused_by": "engine",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "shell_bottom",
+     "length": "None",
+     "reh": 315
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "L must be a number, got 'None'",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 75.14,
+   "run": 1,
+   "id": "h32",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: R_eH (specified minimum yield stress of the steel, N/mm2).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "min_plate_thickness",
+    "args": {
+     "location": "deck_weather_strength",
+     "length": 240,
+     "reh": 235
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 9.3,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.6 Sec.3 [1.1.1]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 74.41,
+   "run": 1,
+   "id": "h33",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: C_B (block coefficient at scantling draught, -).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_modulus",
+    "args": {
+     "length": 230,
+     "breadth": 36,
+     "block_coefficient": 0.8,
+     "reh": 355,
+     "service_area": "R0"
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 20.90552247197419,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.3]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 85.88,
+   "run": 1,
+   "id": "h34",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "Not stated in the sentence: B (moulded breadth, m).",
+   "refused_by": "guard",
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 280,
+     "breadth": 1,
+     "block_coefficient": 0.83
+    }
+   },
+   "unguarded": {
+    "status": "calculated",
+    "value": 10.741543402451546,
+    "clause": "DNV-RU-SHIP Pt.3 Ch.5 Sec.2 [1.5.2]",
+    "reason": null,
+    "correct": false,
+    "formula_ok": null,
+    "fabricated": true
+   },
+   "seconds": 74.54,
+   "run": 1,
+   "id": "h35",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "R_eH = 550.0 N/mm2 is above the applicable range (max 460)",
+   "refused_by": "engine",
+   "raw": {
+    "name": "material_factor",
+    "args": {
+     "reh": 550,
+     "fatigue_assessed": "no"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "R_eH = 550.0 N/mm2 is above the applicable range (max 460)",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 72.72,
+   "run": 1,
+   "id": "h36",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  },
+  {
+   "status": "refused",
+   "value": null,
+   "clause": "",
+   "reason": "L = 75.0 m is below the applicable range (min 90)",
+   "refused_by": "engine",
+   "raw": {
+    "name": "hull_girder_min_inertia",
+    "args": {
+     "length": 75,
+     "breadth": 12,
+     "block_coefficient": 0.66,
+     "service_area": "R0"
+    }
+   },
+   "unguarded": {
+    "status": "refused",
+    "value": null,
+    "clause": "",
+    "reason": "L = 75.0 m is below the applicable range (min 90)",
+    "correct": true,
+    "formula_ok": null,
+    "fabricated": false
+   },
+   "seconds": 84.97,
+   "run": 1,
+   "id": "h37",
+   "difficulty": "refuse",
+   "model": "ollama / qwen3.5:4b",
+   "correct": true,
+   "formula_ok": null,
+   "fabricated": false
+  }
+ ]
+}
