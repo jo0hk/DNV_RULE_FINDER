@@ -14,6 +14,8 @@
     <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z M8 12l3 3 5-6" /></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v15M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2V4Z" /></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+    <symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2m3 0h3M8 16h2m3 0h3" /></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16v-5m4 5V8m4 8v-3" /></symbol>
   </svg>
   <div class="app">
     <aside class="sidebar">
@@ -30,7 +32,7 @@
           <small>Your recent checks will appear here.</small>
         </div>
       </nav>
-      <div class="side-note"></div>
+      <div class="side-note"><svg class="icon" aria-hidden="true"><use href="#chart"/></svg><a href="results.html">How accurate is it?<br><strong>Experiment results</strong></a></div>
       <div class="server-label">SYSTEM STATUS</div>
       <div class="status" id="status" role="status">
         <span class="dot" aria-hidden="true"></span>
@@ -62,10 +64,10 @@
             </svg>
           </div>
           <h1>One sentence in.<br><span>The right clause out.</span></h1>
-          <p>Tell me about a drawing change or a design concern.<br>I’ll find the relevant DNV rules, with sources you can trust and verify.</p>
+          <p>Tell me about a drawing change or a design concern, or give the numbers for a rule calculation.<br>I’ll find the relevant DNV rules, with sources you can trust and verify.</p>
         </header>
         <form class="composer" id="form">
-          <div class="composer-label"><span class="input-dot"></span><label for="question">What would you like to check?</label><span class="input-type">DRAWING CHANGE / ISSUE</span></div>
+          <div class="composer-label"><span class="input-dot"></span><label for="question">What would you like to check?</label><span class="input-type">DRAWING CHANGE / ISSUE / CALCULATION</span></div>
           <textarea id="question" rows="3" maxlength="2000" autocomplete="off" spellcheck="true" placeholder="Describe your drawing change in one English sentence…"></textarea>
           <div class="composer-foot"><button type="submit" id="submit" class="primary">Check rules</button></div>
         </form>
@@ -76,6 +78,10 @@
         </section>
         <section class="result" id="result" hidden>
           <div class="asked"><span>Checked</span><p id="asked"></p></div>
+          <article class="panel calc-panel" id="calc-panel" hidden aria-live="polite">
+            <div class="panel-head"><h2><svg class="icon" aria-hidden="true"><use href="#calc"/></svg> Calculation <small>DNV formula, computed by verified code</small></h2></div>
+            <div id="calc-body"></div>
+          </article>
           <div class="columns">
             <article class="panel"><div class="panel-head"><h2><svg class="icon" aria-hidden="true"><use href="#boat"/></svg> Answer</h2><button type="button" id="copy" class="link" hidden>Copy</button></div><div class="answer" id="answer" aria-live="polite"></div></article>
             <aside class="sources-col" aria-label="Sources"><div class="panel-head"><h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg> Sources <small>Verify the original rules</small></h2><span class="count" id="source-count"></span></div><ol class="sources" id="sources"></ol></aside>

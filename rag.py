@@ -4,7 +4,8 @@ rag.py — 검색과 답변 생성. 화면에 출력하지 않고 값만 돌려�
 
     입력 문장(영어만) → 벡터 검색(의미가 비슷한 것) + 키워드 검색(같은 단어가 있는 것)
               → 두 순위를 합쳐 상위 몇 개 발췌문 선택
-              → 발췌문 + 입력 문장을 LLM에 전달 → 답변
+              → 발췌문 + 입력 문장(+ 공식 엔진의 계산 결과)을 LLM에 전달 → 답변
+    계산 결과는 calc.py가 미리 만든 것을 넘긴다. LLM은 그 숫자를 옮겨 적기만 하고 다시 계산하지 않는다.
 """
 import re
 
@@ -22,12 +23,20 @@ Rules:
   Example: [1] Pt.3 Ch.6 Sec.4 [2.1.1]
 - Formulas and figures are not included in the excerpts (they are images in the PDF). If a requirement
   depends on a formula or figure, do not guess the values; tell the user to check that page of the original.
+  Tables referenced by the excerpts may be given separately as structured tables; you may read values from them.
+- A "Verified calculation" block may be given. It was computed by a rule formula engine (Python code checked
+  against the rule PDF) from the numbers in the input sentence. If it has a result, report the result, the inputs
+  used and the main steps with their references, copying every number exactly. Do not recalculate, re-round or
+  change any number, and do not state any calculated value that is not in that block. Mention its notes that
+  matter for the user. If it says the calculation was not performed, explain why and which inputs are missing.
 - Always answer in English. Keep clause numbers and technical terms exactly as in the original text.
+- Write plain text only. Do not use LaTeX or $...$ math. Write symbols as text, e.g. L = 180 m, R_eH, t >= 10 mm.
 
 Answer format:
 1. Summary of the relevant rules (2-3 sentences)
-2. Requirements / items to check (itemized, each with its basis)
-3. Points to note (if anything cannot be judged from the excerpts alone)"""
+2. Calculation (only if a Verified calculation block is given): result, inputs, main steps, basis
+3. Requirements / items to check (itemized, each with its basis)
+4. Points to note (if anything cannot be judged from the excerpts alone)"""
 
 # 문서와 임베딩 모델이 영어 전용이므로, 한글이 들어 있는 문장은 받지 않는다
 HANGUL_RE = re.compile(r"[ㄱ-ㅎㅏ-ㅣ가-힣]")
@@ -58,7 +67,27 @@ def load_index():
     ids = list(chunks)
     bm25 = BM25Okapi([tokenize(chunks[i]["text"]) for i in ids])
     model = SentenceTransformer(EMBED_MODEL)
-    return {"collection": collection, "chunks": chunks, "ids": ids, "bm25": bm25, "model": model}
+    import tables
+    return {"collection": collection, "chunks": chunks, "ids": ids, "bm25": bm25, "model": model,
+            "tables": tables.load()}       # 표·텍스트 결합 RAG: 구조화된 표 (table_db 가 없으면 빈 목록)
+
+
+MAX_TABLES = 4             # LLM에 함께 넘기는 표 수 상한
+MAX_TABLE_CHARS = 4000     # 표 하나의 글자 수 상한 (아주 긴 표는 잘라서 넘긴다)
+
+
+def tables_for(index, found):
+    """찾은 chunk들과 연결된 구조화된 표 (중복 제거, 검색 순위 순서). chunk마다 [표, ...] 목록도 함께"""
+    import tables
+    seen, per_chunk = set(), []
+    for chunk in found:
+        mine = []
+        for t in tables.linked_tables(index.get("tables", {}), chunk["text"], chunk["meta"]["ref"]):
+            if t["id"] not in seen:
+                seen.add(t["id"])
+                mine.append(t)
+        per_chunk.append(mine)
+    return per_chunk
 
 
 def search(index, query):
@@ -82,16 +111,37 @@ def search(index, query):
     return [index["chunks"][chunk_id] for chunk_id in best]
 
 
-def excerpts(found):
-    """찾은 chunk들에 번호를 붙여 한 덩어리 글로 만든다 (LLM에 보내거나 그대로 보여 주는 용도)"""
+def excerpts(found, linked=None):
+    """찾은 chunk들에 번호를 붙여 한 덩어리 글로 만든다 (LLM에 보내거나 그대로 보여 주는 용도).
+    linked(chunk마다 연결된 표 목록)를 주면, 발췌문 뒤에 구조화된 표를 붙인다 (병합 칸이 채워진 표)"""
     text = ""
     for number, chunk in enumerate(found, start=1):
         meta = chunk["meta"]
         text += f"\n[{number}] (Edition {meta['edition']}, p.{meta['page']})\n{chunk['text']}\n"
+    blocks = [(n, t) for n, mine in enumerate(linked or [], start=1) for t in mine][:MAX_TABLES]
+    if blocks:
+        text += "\n[Structured tables referenced by the excerpts (merged cells filled in)]\n"
+        for n, t in blocks:
+            text += f"\n(table linked to excerpt [{n}])\n{t['markdown'][:MAX_TABLE_CHARS]}\n"
     return text
 
 
-def generate(question, found):
-    """입력 문장 + 번호를 붙인 발췌문을 LLM에 보내고 답변 글을 돌려받는다"""
-    user_message = f"[Input sentence]\n{question}\n\n[DNV rule excerpts]{excerpts(found)}"
+def calc_block(outcome):
+    """calc.solve() 결과를 LLM에 넘길 글로 만든다. 계산 질문이 아니거나 계산이 실패했으면 빈 글"""
+    if not outcome or not outcome.get("is_calculation", True):
+        return ""
+    if outcome["status"] == "calculated":
+        body = outcome["result"].to_markdown()
+    elif outcome["status"] == "refused":
+        missing = ", ".join(outcome.get("missing") or [])
+        body = f"The calculation was not performed: {outcome['reason']}" + (f" (missing: {missing})" if missing else "")
+    else:
+        return ""
+    return f"\n\n[Verified calculation by the rule formula engine]\n{body}\n"
+
+
+def generate(question, found, linked=None, calc=None):
+    """입력 문장 + 번호를 붙인 발췌문(+ 연결된 표) (+ calc.solve()의 계산 결과)를 LLM에 보내고 답변 글을 돌려받는다"""
+    user_message = (f"[Input sentence]\n{question}{calc_block(calc)}\n\n"
+                    f"[DNV rule excerpts]{excerpts(found, linked)}")
     return chat(SYSTEM_PROMPT, user_message)

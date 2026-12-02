@@ -222,3 +222,38 @@ button,a,textarea { -webkit-tap-highlight-color: transparent; }
 @media (prefers-color-scheme: dark) {
   .workspace-background { filter: brightness(.25) saturate(.7); }
 }
+
+/* ---------- 계산 패널과 구조화된 표 ---------- */
+.side-note a { color: var(--side-muted); text-decoration: none; }
+.side-note a:hover strong { text-decoration: underline; }
+.calc-panel { margin-bottom: 22px; }
+.calc-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.calc-title { font-size: 15px; font-weight: 650; }
+.calc-value { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.calc-value strong { font-size: 26px; font-weight: 750; color: var(--accent); letter-spacing: -.5px; margin-left: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+.chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 3px 9px; font-size: 11px; overflow-wrap: anywhere; }
+.chip b { font: 600 11px var(--mono); color: var(--accent); margin-right: 3px; }
+.table-scroll { overflow-x: auto; }
+.steps, .rule-table table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+.steps th, .steps td, .rule-table th, .rule-table td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+.steps th, .rule-table th { font-size: 11px; font-weight: 650; color: var(--muted); background: var(--surface-2); }
+.steps .sym { font: 600 12px var(--mono); white-space: nowrap; }
+.steps .mono { font: 11px/1.6 var(--mono); overflow-wrap: anywhere; min-width: 180px; }
+.steps .num { white-space: nowrap; font-weight: 650; }
+.steps .ref-cell { font-size: 11px; color: var(--muted); min-width: 140px; }
+.calc-notes { list-style: disc; padding-left: 18px; margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+.calc-notes li { margin: 3px 0; }
+.calc-hint { margin-top: 12px; font-size: 11px; color: var(--muted); }
+.calc-missing { margin-top: 8px; }
+.calc-missing code { font: 11px var(--mono); padding: 1px 5px; background: var(--surface); border-radius: 4px; }
+.tables { display: grid; gap: 12px; margin: 0 0 14px; }
+.rule-table { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rule-table figcaption { padding: 8px 10px; font-size: 12px; font-weight: 650; background: var(--accent-soft); }
+.rule-table figcaption span { font-weight: 400; color: var(--muted); font-size: 11px; margin-left: 6px; }
+.rule-table td { font-size: 12px; overflow-wrap: anywhere; }
+.table-notes { list-style: none; padding: 8px 10px; margin: 0; font-size: 11px; color: var(--muted); }
+@media (max-width: 600px) { .calc-value strong { font-size: 22px; } .steps .mono { min-width: 140px; } }
+.rule-table th { white-space: nowrap; }
+.rule-table td { min-width: 52px; }
+.answer .math { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }.answer .math sub, .answer .math sup { font-size: 75%; font-style: normal; }

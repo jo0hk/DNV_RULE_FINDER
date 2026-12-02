@@ -1,7 +1,8 @@
 /*
  * app.js — 화면 동작
  *
- *   문장 입력 → /api/search → 출처 카드 표시 → /api/answer → 답변 표시
+ *   문장 입력 → /api/search → 출처 카드(+ 연결된 표) 표시 → /api/answer → 답변 + 계산 패널 표시
+ *   (서버가 계산을 먼저 하고 그 결과를 답변에 넣는다. 계산 질문이면 같은 결과를 계산 패널에도 보여 준다)
  *   (검색은 바로 끝나고 LLM 답변은 몇 초 걸리므로, 출처를 먼저 보여 준다)
  */
 const $ = (id) => document.getElementById(id);
@@ -15,6 +16,8 @@ const EXAMPLES = [
   "Bilge plate thickness modified to be thinner than the adjacent bottom plate",
   "Inner bottom plate below a vertically corrugated bulkhead without lower stool is not Z-grade steel",
   "Non-destructive testing omitted after weld repair of a copper alloy casting",
+  "Required net plate thickness: longitudinally stiffened bottom plating, 120 kN/m2, panel 3200 x 780 mm, A32 steel, no hull girder stress, AC-I",
+  "Section modulus of a T-profile side longitudinal with fixed ends: spacing 750 mm, span 3.2 m, 150 kN/m2 on the plate side, D36, AC-I, no hull girder stress",
 ];
 
 // 서버 주소. 화면과 서버가 같은 주소면 빈 값이고, 화면만 따로 올렸으면 config.js에 적은 주소다
@@ -55,11 +58,27 @@ function escapeHtml(text) {
   ));
 }
 
-/* 한 줄 안의 **굵게**, `코드`, [1] 같은 출처 번호를 HTML로 바꾼다 */
+/* LLM이 $L \ge 90$ 처럼 LaTeX로 쓴 짧은 수식을 글자로 바꾼다 (기호, 아래·위 첨자 정도만) */
+const TEX_SYMBOLS = {
+  ge: "≥", geq: "≥", le: "≤", leq: "≤", neq: "≠", times: "×", cdot: "·", approx: "≈", pm: "±",
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", sigma: "σ", tau: "τ", rho: "ρ", phi: "φ", Delta: "Δ",
+};
+function texToText(tex) {
+  return tex
+    .replace(/\\(?:text|mathrm|mathit|mathbf|operatorname)\{([^{}]*)\}/g, "$1")
+    .replace(/\\([A-Za-z]+)/g, (match, name) => TEX_SYMBOLS[name] ?? name)
+    .replace(/_\{([^{}]*)\}|_([A-Za-z0-9])/g, (m, a, b) => `<sub>${a ?? b}</sub>`)
+    .replace(/\^\{([^{}]*)\}|\^([A-Za-z0-9])/g, (m, a, b) => `<sup>${a ?? b}</sup>`)
+    .replace(/[{}]/g, "");
+}
+
+/* 한 줄 안의 **굵게**, *기울임*, `코드`, $수식$, [1] 같은 출처 번호를 HTML로 바꾼다 */
 function inline(text, count) {
   return escapeHtml(text)
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\$([^$\n]+?)\$/g, (match, tex) => `<span class="math">${texToText(tex)}</span>`)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*\w])\*(?!\s)([^*]+?)\*(?!\*)/g, "$1<em>$2</em>")
     .replace(/\[(\d{1,2})\]/g, (match, n, offset, whole) => {
       // "Sec.4 [2]"처럼 조항 번호로 쓰인 것은 출처 번호가 아니다
       const isClause = /(Sec|App)\.\s?\w+\s$/.test(whole.slice(Math.max(0, offset - 14), offset));
@@ -107,8 +126,32 @@ function renderAnswer(text, count) {
   }).join("");
 }
 
+/* 화면 표시용 숫자: 유효숫자 4자리 (계산 자체는 서버에서 반올림 없이) */
+function fmt(value) {
+  if (typeof value !== "number") return escapeHtml(value);
+  if (value === 0) return "0";
+  return String(Number(value.toPrecision(4)));
+}
+
+function unit(text) {
+  return text && text !== "-" ? ` ${escapeHtml(text)}` : "";
+}
+
 function skeleton(lines) {
   return `<div class="skeleton">${"<span></span>".repeat(lines)}</div>`;
+}
+
+
+// ---------- 구조화된 표 (표·텍스트 결합 RAG) ----------
+function renderTable(table) {
+  const head = table.columns.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+  const body = table.rows.map((row) => `<tr>${row.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+  const notes = table.notes.length
+    ? `<ul class="table-notes">${table.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>` : "";
+  return `<figure class="rule-table">
+      <figcaption>${escapeHtml(table.title || "Table")} <span>PDF p.${escapeHtml(table.pages.join("-"))}</span></figcaption>
+      <div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${notes}
+    </figure>`;
 }
 
 
@@ -139,9 +182,11 @@ function renderSources(sources) {
         </div>
       </div>
       <p class="excerpt">${escapeHtml(source.text)}</p>
+      <div class="tables" hidden>${(source.tables || []).map(renderTable).join("")}</div>
       <div class="source-foot">
         <span class="meta">Edition ${escapeHtml(source.edition)} · p.${escapeHtml(source.page)}</span>
         <button type="button" class="link toggle">Show more</button>
+        ${(source.tables || []).length ? `<button type="button" class="link table-toggle">Tables (${source.tables.length})</button>` : ""}
         ${pdfLink}
       </div>`;
     list.appendChild(card);
@@ -153,6 +198,16 @@ function renderSources(sources) {
     toggle.addEventListener("click", () => {
       toggle.textContent = card.classList.toggle("open") ? "Show less" : "Show more";
     });
+
+    // 연결된 표: 병합 칸이 채워진 구조화된 표를 펼쳐 본다
+    const tableToggle = card.querySelector(".table-toggle");
+    if (tableToggle) {
+      const box = card.querySelector(".tables");
+      tableToggle.addEventListener("click", () => {
+        box.hidden = !box.hidden;
+        tableToggle.textContent = box.hidden ? `Tables (${source.tables.length})` : "Hide tables";
+      });
+    }
   }
 }
 
@@ -169,6 +224,44 @@ function focusSource(number) {
   card.classList.remove("flash");
   void card.offsetWidth;            // 애니메이션을 처음부터 다시 돌리기 위해
   card.classList.add("flash");
+}
+
+
+// ---------- 계산 패널 ----------
+function renderCalc(data) {
+  const panel = $("calc-panel");
+  if (!data || !data.is_calculation) {          // 계산 질문이 아니면 패널을 숨긴다
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  if (data.status !== "calculated") {
+    const missing = data.missing && data.missing.length
+      ? `<p class="calc-missing">Missing: ${data.missing.map((m) => `<code>${escapeHtml(m)}</code>`).join(" ")}</p>` : "";
+    $("calc-body").innerHTML = `<div class="box info"><strong>Not calculated</strong>${escapeHtml(data.reason || "")}${missing}
+      <p class="calc-hint">Add the missing values to your sentence and check again.</p></div>`;
+    return;
+  }
+  const r = data.result;
+  const inputs = Object.entries(r.inputs)
+    .map(([k, v]) => `<span class="chip"><b>${escapeHtml(k)}</b> ${fmt(v)}</span>`).join("");
+  const steps = r.steps.map((s) => `<tr>
+      <td class="sym">${escapeHtml(s.symbol)}</td><td>${escapeHtml(s.expression)}</td>
+      <td class="mono">${escapeHtml(s.substituted)}</td><td class="num">${fmt(s.value)}${unit(s.unit)}</td>
+      <td class="ref-cell">${escapeHtml(s.ref.replace("DNV-RU-SHIP ", ""))}</td></tr>`).join("");
+  const notes = r.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("");
+  $("calc-body").innerHTML = `
+    <div class="calc-top">
+      <div><div class="calc-title">${escapeHtml(r.title)}</div><div class="ref">${escapeHtml(r.ref)}</div></div>
+      <div class="calc-value">${escapeHtml(r.symbol)} = <strong>${fmt(r.value)}</strong>${unit(r.unit)}</div>
+    </div>
+    <div class="chips">${inputs}</div>
+    <div class="table-scroll"><table class="steps">
+      <thead><tr><th>Step</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Reference</th></tr></thead>
+      <tbody>${steps}</tbody></table></div>
+    <ul class="calc-notes">${notes}</ul>
+    <p class="calc-hint">The language model only picked the formula and read the values from your sentence.
+      The numbers were computed by Python code transcribed from the DNV rules and checked against the PDF.</p>`;
 }
 
 
@@ -231,6 +324,7 @@ function showResult(question) {
   $("result").hidden = false;
   $("asked").textContent = question;
   $("copy").hidden = true;
+  $("calc-panel").hidden = true;
   answerText = "";
 }
 
@@ -287,7 +381,7 @@ async function run(question) {
       return;
     }
 
-    // (2) 답변: LLM이 발췌문을 읽고 쓰는 동안 기다린다
+    // (2) 답변: 서버가 계산을 하고, LLM이 발췌문과 계산 결과를 읽고 쓰는 동안 기다린다
     $("answer").innerHTML = `<p class="waiting">Reading the excerpts and writing the answer…</p>${skeleton(6)}`;
     const data = await api("/api/answer", { question }, mine.signal);
 
@@ -297,6 +391,7 @@ async function run(question) {
 
     answerText = data.answer;
     $("answer").innerHTML = renderAnswer(data.answer, data.sources.length);
+    renderCalc(data.calc);       // 계산 질문이 아니거나 계산이 실패했으면 패널을 띄우지 않는다
     $("copy").hidden = false;
     $("copy").textContent = "Copy";
   } catch (error) {

@@ -20,9 +20,12 @@ RUN pip install -r requirements.txt
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5')"
 ENV HF_HUB_OFFLINE=1
 
-COPY config.py llm.py rag.py server.py ./
+COPY config.py llm.py rag.py server.py calc.py guard.py tables.py ./
+COPY formulas ./formulas
 COPY web ./web
 COPY chroma_db ./chroma_db
+# 구조화된 표 (python tables.py 로 미리 만든다. 규정 내용이 들어 있어 git에는 없다)
+COPY table_db ./table_db
 
 # Cloud Run은 PORT 환경 변수로 포트를 알려 준다
 CMD ["sh", "-c", "exec uvicorn server:app --host 0.0.0.0 --port ${PORT:-8080}"]

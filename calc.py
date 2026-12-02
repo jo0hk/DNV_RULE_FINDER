@@ -6,20 +6,23 @@ calc.py — 문장 속 계산 요청을 공식 엔진(formulas)으로 계산한�
 
     공식 6개를 LLM의 "함수(도구)"로 등록하고, 값이 빠졌거나 범위 밖이면 고를 수 있는
     cannot_calculate 함수도 함께 준다. 모델은 이 중 하나를 반드시 호출해야 한다(자유 답변 금지).
-    LLM이 고른 값이 규정 적용 범위를 벗어나면 엔진이 다시 한 번 막는다.
+    LLM이 뽑은 값은 계산 전에 문장과 대조한다(guard.py): 강재 등급과 단면 형상은 코드가 정하고,
+    문장에 없는 숫자는 거부한다. 규정 적용 범위를 벗어난 값은 엔진이 다시 한 번 막는다.
 
 실행:  python calc.py "Plate panel 2400 x 800 mm, 100 kN/m2, ReH 235, AC-I longitudinal stiffened, no hull girder stress"
 """
 import sys
 import time
 
+import guard
 from formulas import FORMULAS, InputError, calculate
+from formulas.hull import GRADE_TABLE
 from llm import call_function
 
 REFUSE = "cannot_calculate"
 
-STEEL_GRADES = ("Steel grade to R_eH (Pt.3 Ch.3 Sec.1 Table 1): A, B, D, E = 235; A32, D32, E32, F32 = 315; "
-                "A36, D36, E36, F36 = 355; A40, D40, E40, F40 = 390; A47, D47, E47, F47 = 460. "
+STEEL_GRADES = ("Steel grade to R_eH (Pt.3 Ch.3 Sec.1 Table 1): "
+                + "; ".join(f"{', '.join(grades)} = {reh}" for reh, grades in GRADE_TABLE.items()) + ". "
                 "'Mild steel' or 'normal strength steel' = 235.")
 
 SYSTEM_PROMPT = f"""You route ship structural calculation requests to DNV rule calculation functions.
@@ -33,7 +36,8 @@ Rules:
 - Hull girder stress: tension is positive, compression is negative. Use 0 only if the user says it is zero,
   none, or not considered.
 - If a required input is not given in the sentence, or the request is outside these functions, call
-  {REFUSE} and list what is missing. Never invent or assume a value that the user did not give,
+  {REFUSE} and list what is missing. If the sentence is not a calculation request at all (a general rule
+  question or a drawing change), call {REFUSE} with is_calculation_request = false. Never invent or assume a value that the user did not give,
   except the defaults stated in a parameter description."""
 
 
@@ -63,23 +67,34 @@ TOOLS = [tool_schema(f) for f in FORMULAS.values()] + [{
     "parameters": {"type": "object", "properties": {
         "reason": {"type": "string", "description": "short explanation"},
         "missing_inputs": {"type": "array", "items": {"type": "string"}, "description": "names of missing inputs, if any"},
-    }, "required": ["reason"]},
+        "is_calculation_request": {"type": "boolean",
+                                   "description": "true if the user asked for a numeric rule calculation (even if it cannot be done), "
+                                                  "false if the sentence is a general rule question or drawing change"},
+    }, "required": ["reason", "is_calculation_request"]},
 }]
 
 
-def dispatch(call):
-    """LLM이 고른 함수 호출을 실제로 실행한다. 계산은 여기서 formulas 엔진이 한다"""
+def dispatch(call, question=None):
+    """LLM이 고른 함수 호출을 실제로 실행한다. 계산은 여기서 formulas 엔진이 한다.
+    question을 주면 계산 전에 입력값을 문장과 대조한다 (None이면 대조하지 않음: 비교 실험용)"""
     name, args = call["name"], call["args"]
     if name == REFUSE:
         return {"status": "refused", "by": "llm", "reason": args.get("reason", ""),
-                "missing": list(args.get("missing_inputs") or [])}
+                "missing": list(args.get("missing_inputs") or []),
+                "is_calculation": bool(args.get("is_calculation_request", True))}
     if name not in FORMULAS:
         return {"status": "error", "reason": f"unknown function {name!r}"}
+    notes = []
     try:
+        if question is not None:
+            args, notes = guard.check(question, name, args)
         result = calculate(name, **args)
+        result.notes += notes
+    except guard.Rejected as error:
+        return {"status": "refused", "by": "guard", "reason": str(error), "missing": error.names, "is_calculation": True}
     except InputError as error:
-        return {"status": "refused", "by": "engine", "reason": str(error), "missing": []}
-    return {"status": "calculated", "result": result}
+        return {"status": "refused", "by": "engine", "reason": str(error), "missing": [], "is_calculation": True}
+    return {"status": "calculated", "result": result, "is_calculation": True}
 
 
 def solve(question, caller=call_function):
@@ -90,7 +105,7 @@ def solve(question, caller=call_function):
     except Exception as error:
         return {"status": "error", "reason": f"{type(error).__name__}: {error}", "call": None,
                 "seconds": time.time() - started}
-    outcome = dispatch(call)
+    outcome = dispatch(call, question)
     outcome.update(call=call, seconds=time.time() - started)
     return outcome
 

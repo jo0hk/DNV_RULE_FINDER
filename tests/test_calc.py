@@ -30,20 +30,28 @@ class ToolSchema(unittest.TestCase):
 
 class Dispatch(unittest.TestCase):
     def test_calculation_is_done_by_engine(self):
-        out = calc.solve("q", caller=fake("plate_lateral_pressure", pressure=100, panel_length=2400, panel_breadth=800, reh=235))
+        out = calc.solve("Panel 2400 x 800 mm, 100 kN/m2, ReH 235 N/mm2",
+                         caller=fake("plate_lateral_pressure", pressure=100, panel_length=2400, panel_breadth=800, reh=235))
         self.assertEqual(out["status"], "calculated")
         self.assertAlmostEqual(out["result"].value, 9.2187, places=3)
 
     def test_llm_refusal(self):
-        out = calc.solve("q", caller=fake(calc.REFUSE, reason="pressure missing", missing_inputs=["pressure"]))
-        self.assertEqual((out["status"], out["by"], out["missing"]), ("refused", "llm", ["pressure"]))
+        out = calc.solve("q", caller=fake(calc.REFUSE, reason="pressure missing", missing_inputs=["pressure"],
+                                          is_calculation_request=True))
+        self.assertEqual((out["status"], out["by"], out["missing"], out["is_calculation"]), ("refused", "llm", ["pressure"], True))
+
+    def test_not_a_calculation(self):
+        out = calc.solve("q", caller=fake(calc.REFUSE, reason="general rule question", is_calculation_request=False))
+        self.assertFalse(out["is_calculation"])
 
     def test_engine_blocks_out_of_range_value(self):
-        out = calc.solve("q", caller=fake("min_plate_thickness", location="shell_bottom", length=200, reh=500))
+        out = calc.solve("Bottom, L = 200 m, yield stress 500 N/mm2",
+                         caller=fake("min_plate_thickness", location="shell_bottom", length=200, reh=500))
         self.assertEqual((out["status"], out["by"]), ("refused", "engine"))
 
     def test_engine_blocks_missing_value(self):
-        out = calc.solve("q", caller=fake("hull_girder_min_modulus", length=180, breadth=30, reh=235))
+        out = calc.solve("L = 180 m, B = 30 m, mild steel",
+                         caller=fake("hull_girder_min_modulus", length=180, breadth=30, reh=235))
         self.assertEqual((out["status"], out["by"]), ("refused", "engine"))
 
     def test_unknown_function(self):

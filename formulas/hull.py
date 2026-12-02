@@ -57,6 +57,11 @@ def interpolate(x, table):
 
 # ---------------------------------------------------------------- material factor k
 K_TABLE_REF = f"{P3} Ch.3 Sec.1 [2.2] Table 2"
+GRADE_REF = f"{P3} Ch.3 Sec.1 [2.1.4] Table 1"
+# Table 1 강재 등급 → R_eH
+GRADE_TABLE = {235: ("A", "B", "D", "E"), 315: ("A32", "D32", "E32", "F32"), 355: ("A36", "D36", "E36", "F36"),
+               390: ("A40", "D40", "E40", "F40"), 460: ("A47", "D47", "E47", "F47")}
+GRADE_REH = {grade: reh for reh, grades in GRADE_TABLE.items() for grade in grades}
 
 
 def k_from_reh(reh, fatigue_assessed=False):

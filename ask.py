@@ -9,6 +9,7 @@ ask.py — 영어 문장을 입력하면 DNV 규정에서 관련 조항을 찾�
 """
 import sys
 
+import calc
 import rag
 from llm import MODEL, PROVIDER
 
@@ -30,14 +31,19 @@ def answer(index, question):
 
     # 검색
     found = rag.search(index, question)
+    linked = rag.tables_for(index, found)      # 발췌문과 연결된 구조화된 표
 
-    # 답변 출력
+    # 답변 출력 (계산 질문이면 공식 엔진의 계산 결과도 출력하고 답변에 넣는다)
     if PROVIDER:
+        outcome = calc.solve(question)
+        if outcome["status"] == "calculated":
+            print("\n" + "=" * 28 + " Calculation " + "=" * 27)
+            print(outcome["result"].to_markdown())
         print("\n" + "=" * 30 + " Answer " + "=" * 30)
-        print(rag.generate(question, found))
+        print(rag.generate(question, found, linked, outcome if outcome["status"] != "error" else None))
     else:
         print("\n(No API key in .env, so only the retrieved excerpts are shown)")
-        print(rag.excerpts(found))
+        print(rag.excerpts(found, linked))
 
     print("\n" + "=" * 30 + " Sources " + "=" * 30)
     for number, chunk in enumerate(found, start=1):
